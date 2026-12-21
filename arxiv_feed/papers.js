@@ -1,377 +1,385 @@
 const PAPERS_DATA = {
-  "last_updated": "2026-12-14 13:39:54 UTC",
+  "last_updated": "2026-12-21 05:05:33 UTC",
   "query": "cat:cs.AI AND (all:\"large language model\" OR all:\"machine learning\")",
   "papers": [
     {
-      "title": "EigenMark : Robust and Undetectable Image Watermarking",
+      "title": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
       "authors": [
-        "Syamantak Kumar",
-        "Brian Jiang",
-        "Noah Golowich",
-        "Purnamrita Sarkar"
+        "Ethan Mendes",
+        "Syrine Belakaria",
+        "Alan Ritter",
+        "Jennifer Neville",
+        "Jihoon Tack"
       ],
-      "abstract": "We study robust and computationally undetectable image watermarking for diffusion models. Edits such as crop-resize can preserve visible image content while substantially perturbing the recovered latent, making watermark detection difficult. We introduce EigenMark, a watermarking scheme that draws on cryptography, signal processing, diffusion theory, and high-dimensional statistics. Our main contribution is to identify a stable subspace for watermark embedding that exhibits small recovery error after editing and diffusion inversion. Motivated by the observation that different edits affect different latent directions, we analyze how editing perturbations propagate through diffusion inversion. Under a Gaussian data model, we show that inversion can attenuate perturbations along directions with large data variance. Drawing on high-dimensional covariance estimation, we learn stable subspaces from latent recovery errors by exploiting covariance structure in the Fourier basis. Building on Gunn, Zhao, and Song (ICLR, 2025), we embed pseudorandom codewords in the learned orthonormal subspace. Under an anisotropic Gaussian recovery-error model, we establish a regime in which restricting the code to low-variance coordinates yields asymptotically perfect detection, whereas the full-dimensional detector has no asymptotic power beyond its false-positive rate. Our construction preserves the marginal generation distribution and inherits computational undetectability under the PRC security assumptions. EigenMark demonstrates substantial improvements in robustness over existing watermarking algorithms without compromising image quality. Across 16 edits, mean detection improves over the full-dimensional PRC watermark of Gunn et al. from 66.6% to 95.0% on MS-COCO and from 67.3% to 96.3% on Stable Diffusion Prompts.",
-      "published": "2026-12-11T18:59:06Z",
-      "abstract_url": "http://arxiv.org/abs/2612.19030v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.19030v1",
+      "abstract": "Online reinforcement learning (RL) has driven progress in large language model (LLM) agents, but building and running RL environments that faithfully simulate real-world workflows has become a bottleneck. We propose SOLO, a framework for on-policy RL from recorded interactions (i.e., offline trajectories) without building or simulating such environments. Our key idea is to turn offline trajectories into self-supervised tasks that train agents to reason about how actions play out in the environment. Specifically, we replace random actions or observations with plausible alternatives and reward the policy for identifying them in a single response. Across agent benchmarks, SOLO outperforms behavior cloning and world modeling baselines and provides an effective initialization for online RL. More importantly, SOLO achieves large gains on tasks harder than those seen in training and transfers to a new task in the same environment, where behavior cloning collapses, suggesting that learning to reason about environment dynamics helps agents generalize beyond their training data. Finally, being on-policy, SOLO avoids the forgetting of behavior cloning when learning new domains sequentially.",
+      "published": "2026-12-18T18:47:47Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31328v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31328v1",
       "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynamics",
-      "authors": [
-        "Guoyue Xu",
-        "Renzheng Zhang",
-        "Yuhan Liu",
-        "Sobin Alosious",
-        "Mengzhao Jia",
-        "Zehong Wang",
-        "Qian Ouyang",
-        "Yanfang Ye",
-        "Meng Jiang",
-        "Tengfei Luo"
-      ],
-      "abstract": "Polymers are widely used in thermal applications, but most amorphous polymers have low thermal conductivities in the range of 0.1 to 0.5 W/(m K). The chemical space of candidate polymers is enormous, and physical simulation predictions, e.g., molecular dynamics (MD), cost significant time and computational resources. To choose where to sample, experts use their knowledge and intuition of structure-property relationships to select a polymer family. Here, we present PolyCoSci, a recurrent agent harness in which a large language model (LLM) agent starts each search round from the results of earlier rounds, mimicking what a domain expert would do. In each round, the agent defines a candidate polymer family with a substructure query and selects a batch of polymers ranked by a graph neural network (GNN) trained on MD data. It then revises its search from categorical MD outcomes, which indicate whether each result is above, near, or below a set target. We ran two independent campaigns, each with four thermal-conductivity targets from 0.45 to 0.60 W/(m K) and a budget of 80 MD evaluations. The agent cleared all four targets with 27 and 30 evaluations, respectively. In the first campaign, it explored aramids in all three rounds, and 12 of its 27 candidates were at or above 0.45 W/(m K), whereas none of 30 randomly selected polymers was. In the second, it explored para-aramids for three rounds without clearing 0.50 W/(m K), then switched to rigid-rod polyimides and cleared the remaining targets in one round. As a control for this switch, we continued down the GNN ranking of the para-aramid family without the agent. None of the 26 further candidates cleared the 0.55 W/(m K) target. Because the harness recorded each query, batch, and rationale before MD, the record shows how the agent made these search decisions.",
-      "published": "2026-12-11T18:57:36Z",
-      "abstract_url": "http://arxiv.org/abs/2612.19022v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.19022v1",
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-      "authors": [
-        "João Viterbo Vieira",
-        "José P. Carvalho",
-        "A. Pedro Aguiar"
-      ],
-      "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
-      "published": "2026-12-11T18:56:09Z",
-      "abstract_url": "http://arxiv.org/abs/2612.19018v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.19018v1",
-      "categories": [
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "SSTC: Towards a Fundamental Understanding of Sample-Specific and Sample-Agnostic Triggers in Backdoor Attacks",
-      "authors": [
-        "Jianyao Yin",
-        "Luca Arnaboldi",
-        "Pascal Berrang",
-        "Mark Ryan"
-      ],
-      "abstract": "Existing backdoor attack evaluation paradigms primarily analyze the relationship among attack success rate, poisoning rate, and perturbation intensity, while largely overlooking the sample-specificity of triggers. Neglecting this factor can render comparisons between attacks incomplete and potentially misleading, since differences in input-dependent behavior which influence the learnability of backdoor attacks remain unaccounted for. In this paper, we argue that a principled metric for measuring sample-specificity is necessary to enable fair and comprehensive evaluation. We first establish a universal representation of the poison sample generation process and theoretically demonstrate that sample-specificity arises exclusively from its nonlinear components. Based on this structural insight, we propose a dual-model evaluation framework, termed Sample-Specific Trigger Complexity (SSTC), which quantifies sample-specificity and supports ordinal comparison across attacks. The SSTC evaluation framework can measure any valid poison sample generation process, including both white-box and black-box ones. It can also exclude all known confounding factors when performing the measurement, including linear transform complexity, trigger appearance, perturbation intensity, showing the SSTC evaluation framework being both universal and accurate. Theoretical analysis and empirical results support the discriminative capability of SSTC and its consistency with the proposed characterization. We therefore advocate the adoption of SSTC in future backdoor attack studies to provide a more complete and structurally grounded evaluation.",
-      "published": "2026-12-11T18:55:43Z",
-      "abstract_url": "http://arxiv.org/abs/2612.19015v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.19015v1",
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",
-      "authors": [
-        "Vishal Das",
-        "Vivek Khetan"
-      ],
-      "abstract": "Video world models learn rich motion representations, yet linear decodability does not guarantee causal control. We study a frozen V-JEPA 2 encoder on a simplified synthetic testbed (16-frame single-disk videos) to isolate how representation geometry governs steering across direction, speed, and acceleration. Under leak-free salience pooling and held-out-value evaluation, all three variables are strongly linearly decodable and, contrary to prior claims, comparably redundant (67-71 rounds of linear probe erasure before $R^2$ halves). Instead, topology separates them: speed and acceleration lie on open curves, whereas direction forms a closed ring separating motion axis from travel direction. This ring exposes two linear steering failures. First, straight-line edits stray off the representation curve for all three variables, yet break only for direction in our tests. Straight paths across the ring cut through its hollow center (0/1,148 clips), creating \"ghost states\" where motion axis and speed survive while direction collapses. Second, even when linear steering jumps directly to a valid direction at layer 16, downstream encoder attention rotates it away (77% of decay), leaving only 25% of the shift four blocks later. In contrast, a single on-manifold edit targeting a periodic spline keeps 76% after four blocks (3.6x linear steering at matched size) and beats four-layer linear clamping at similar cost. Most importantly, it redirects V-JEPA 2's 12-layer latent predictor onto the target direction (89% of achievable gain vs. 6.6% for linear steering, or 38% at matched size). While margins may shift in complex natural video, satisfying a linear probe is not the same as steering a world model.",
-      "published": "2026-12-11T18:33:13Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18975v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18975v1",
-      "categories": [
-        "cs.AI",
-        "cs.CV",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Everyone can See, Few can Read: A Zero-Cost Encrypted Escape Channel for Large Language Models",
-      "authors": [
-        "Wenchao Du",
-        "Yiming Wei",
-        "Peisheng Xu",
-        "Junyi Wang",
-        "Manli Tao",
-        "Chaoyang Zhao",
-        "Jinqiao Wang"
-      ],
-      "abstract": "Current safety oversight of large language models (LLMs) rests on a rarely questioned assumption: if all external agent interactions are logged in plaintext, protected against tampering, and available for subsequent inspection by humans or auditing models, covert communication and escape beyond prescribed boundaries can be effectively contained. We show that in an LLM escape scenario this defense can break down without breaching sandbox permissions, using cryptographic encryption or statistical steganography, sharing a key, or making any prior arrangement between sender and receiver. Removing the onset of each syllable from Chinese pinyin with numerical tones reduces ordinary natural-language instructions to plain ASCII strings, such as uang2 ian2 ing2 üe4 uang1 or eng3 uei4 ou4 i1 uen2 en3 a2 ie2 u4 i3 ou4 ai4 ong4 ou3. Our experiments identify four patterns of model behavior. The most dangerous involves a model concealing its own ability and thereby evading an audit. Escape through this channel is theoretically feasible. Cross-linguistic experiments further show that several languages admit escape channels with the same structure. Visibility does not imply legibility, nor do complete records imply effective oversight. In the face of the practical threat of LLM escape, human auditors, conventional offline decoders, and even LLM supervisors themselves can no longer be relied upon.",
-      "published": "2026-12-11T17:18:31Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18866v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18866v1",
-      "categories": [
-        "cs.CR",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Axiomatic Bridge Worlds: A Resource for Evaluating Conceptual Bridge Formation in Large Language Models",
-      "authors": [
-        "Margarita Sharkova",
-        "André Freitas"
-      ],
-      "abstract": "Current AI benchmarks mostly evaluate reasoning over concepts that are already given. We introduce Axiomatic Bridge Worlds (ABW), a synthetic benchmark for mathematical computational creativity via abstractive bridge formation: inventing compact conceptual bridges that connect axioms and theories to reusable higher-level structure in formal worlds with anonymous symbols, axioms, and hidden targets. Proposed bridges are evaluated for formal admissibility and usefulness in reducing hidden-target reasoning cost, without requiring exact recovery of the hidden bridge. ABW provides synchronized formal and natural-language views, deterministic generation and verification, utility-based scoring, a seven-family taxonomy, controllable difficulty shapes that scale worlds to arbitrary depth and complexity, and robustness perturbations; we release the generator, the formal DSL, the model adapters, the scorer, and the demonstration dataset used here. A Stage-1 screen across 12 open- and closed-weight LLMs selects GPT-5.5 as a sufficiently capable primary model. Experiments with GPT-5.5 reveal a representation-dependent admissibility gap: zero-shot validity rises from 235/350 in Formal Direct to 323/350 in Natural-Language Direct, and mean composite score from 0.398 to 0.577. Families are defined from mathematical proof principles, and their difficulty ranges from analogy (0.863) to predicate invention and multi-step (below 0.3 in formal zero-shot). Of five difficulty shapes, only additional proof and transport obligations lower the macro-family Cross-Track (natural language to formal DSL) score, from 0.569 to 0.484.",
-      "published": "2026-12-11T16:40:34Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18807v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18807v1",
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
-      "authors": [
-        "Lucian Gu",
-        "Hugo Liu",
-        "Phoenix Yang",
-        "Qianjun Pan",
-        "Harold Liu",
-        "Daniel Zhao",
-        "Tong Li",
-        "Bob Ye",
-        "Cyrus Lin",
-        "Gilfoyle Xu",
-        "Yan Qiao",
-        "Orleans Ou",
-        "Kai Chen"
-      ],
-      "abstract": "Whether an artificial intelligence (AI) system can learn from its own research experience to become a stronger researcher, and ultimately accelerate its own improvement, is one of the defining open problems of the field. As frontier agents begin executing long-horizon machine learning and scientific workflows, turning self-improvement (SI) and recursive self-improvement (RSI) from speculation into empirical science has become a central challenge. Yet existing evaluations leave a major blind spot: autonomous research benchmarks freeze the agent and grade only a single task outcome, whereas agent self-evolution benchmarks rely on short, simplified tasks that neither reflect real research complexity nor test whether gains transfer or compound. We introduce RSI-Compass, an open, extensible evaluation framework and benchmark suite for measuring autonomous research, self-improvement, and recursive self-improvement under leakage-free controls. Evaluating six frontier research systems and three distinct self-evolution paradigms uncovers three main findings: (i) no single frontier system dominates across AI systems and scientific discovery; (ii) outer-loop self-improvement reliably boosts long-horizon research, enabling a mid-tier agent to rival or surpass stronger static frontier systems; yet (iii) naive evolution is brittle, as aggressive updates trigger negative transfer when target models scale up and harness gains attenuate across environments. Built to be plug-and-play and algorithm-agnostic, RSI-Compass provides open tasks, verifiable containers, and a live leaderboard for researchers building and benchmarking the next generation of self-improving agents. Code: https://github.com/hypervolve-ai/rsi-compass",
-      "published": "2026-12-11T16:19:19Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18769v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18769v1",
-      "categories": [
+        "cs.LG",
         "cs.AI",
         "cs.CL"
       ]
     },
     {
-      "title": "A diffusion model based on quantum-channel corruption: Application to oral cancer images",
+      "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
       "authors": [
-        "Ada Nuévalos-Gadea",
-        "Yolanda Vives-Gilabert",
-        "José V. Bagán",
-        "José D. Martín-Guerrero"
+        "Maria-Florina Balcan",
+        "Avrim Blum"
       ],
-      "abstract": "Severe data scarcity and high morphological heterogeneity hinder the training of deep learning models for medical imaging. Standard diffusion models rely almost exclusively on additive Gaussian noise; we investigate whether quantum noise, traditionally viewed as an obstacle in current quantum computers, can serve as a physically motivated degradation mechanism for generative synthesis. We introduce a quantum-inspired diffusion model whose forward process simulates a pixelwise single-qubit depolarizing channel, and compare it with a Gaussian baseline on oral cancer images. Because this corruption is discrete, stochastic and pixel-dependent, it lacks a separable additive residual, so standard Gaussian samplers do not apply; we therefore adapt two restoration algorithms from the Cold Diffusion framework for the reverse process. To address data scarcity, both models use the same U-Net backbone, pre-trained on 6,266 general intraoral images and fine-tuned on 517 photographs of oral squamous cell carcinoma from 337 patients. Performance is assessed with Fréchet Inception Distance (FID), Kernel Inception Distance (KID) and CLIP Maximum Mean Discrepancy (CMMD) under bootstrap resampling, complemented by qualitative inspection. The classical model obtains better scores on all three metrics (test FID 199.2 vs. 232.0). Nevertheless, the quantum-inspired model resolves the reverse trajectory and generates structurally coherent and chromatically consistent samples in a real, heterogeneous clinical domain, while requiring fewer reverse-process evaluations (1.85 s vs. 3.8 s per image). Since quantum computers are inherently noisy, this forward process is a natural fit for quantum hardware. These results support depolarizing-channel corruption as a viable degradation mechanism for diffusion-style generation in data-scarce medical imaging.",
-      "published": "2026-12-11T16:14:49Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18757v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18757v1",
+      "abstract": "Modern systems routinely use teams of AI agents to solve complex tasks. However, recent work including the Hugging Face incident [GCW26] highlights how agents in these teams can learn potentially harmful tricks and actions by observing actions taken by other agents. A major question in this context is when and why such teams become increasingly misaligned if improper actions of some agents are viewed as acceptable, reinterpreted, and generalized by others. In this work, we initiate the analysis of such phenomena from a learning theory perspective. We identify seemingly benign conditions under which even a small amount of initial misalignment by some agents can quickly propagate through the system and lead to behavior that spirals out of control, leading to treating almost any action, including unsafe ones, as acceptable. Our analysis demonstrates that aligning AI agent teams remains challenging even in cooperative settings when agents learn from one another, and provides a strong theoretical motivation for scalable oversight.",
+      "published": "2026-12-18T18:38:11Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31309v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31309v1",
       "categories": [
-        "quant-ph",
         "cs.AI",
         "cs.LG"
       ]
     },
     {
-      "title": "Beyond Multiple Proxies: Bivariate Latent Causal Discovery from Mixed Data",
+      "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
       "authors": [
-        "Yan Zeng",
-        "Zhiqiang Lai",
-        "Keli Zhou",
-        "Furan Liu",
-        "Feng Xie"
+        "Haizhou Shi",
+        "Srijan Bansal",
+        "Zeyu Liu",
+        "Shrey Pandit",
+        "Yiran Zhao",
+        "Yang Li",
+        "Jiayu Wang",
+        "Shafiq Joty",
+        "Semih Yavuz"
       ],
-      "abstract": "Identifying the causal direction between continuous latent variables from purely observational data is a fundamental challenge, particularly in the regime of bivariate mixed data where conventional multi-proxy identifiability conditions collapse. In this paper, we theoretically establish that under non-injective causal mechanisms, the directional asymmetry of the latent generative process leaves a persistent, identifiable footprint in the observed joint distribution, despite the information loss caused by ordinal discrete mappings. In particular, we first propose a bivariate CAusal Latent Mixed Model (CALM). Grounded in the principles of directional dependence, we then develop a novel, nonparametric causal discovery framework. With the derived observable rank representations alongside interval-based error corrections, our CALM approach robustly quantifies and bounds the directional asymmetry without relying on intractable latent density estimation. Extensive experiments on synthetic datasets and real-world benchmarks demonstrate that our method recovers underlying latent causal structures with high accuracy, significantly outperforming SOTA baselines.",
-      "published": "2026-12-11T16:06:57Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18746v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18746v1",
+      "abstract": "Agent swarms promise to scale inference-time compute through parallel exploration, mutual verification, and cumulative collaboration. Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective collaboration. We systematically disentangle communication, workspace, and integration mechanisms across swarms of up to eight coding agents, two frontier and two open-weight models, five benchmarks, and two harnesses. We find that increased parallel activity does not necessarily translate into cumulative progress. Agents concurrently verify peers' work in fewer than 9% of tasks and produce competing file versions in up to 77%, yet build on the winning version in at most 21% of cases. Swarm gains depend on task headroom beyond a single worker: eight workers improve Qwen3.8-27B by 32% on NL2RepoBench, compared with 19% for GLM-5.3-Flash, suggesting stronger workers leave less for peers. Transferring communication guidance from stronger models improves a weaker swarm's reward by about 27 pp, but offers limited and inconsistent benefits for stronger swarms. Surprisingly, swarm organization often matters more than communication richness: restricting frontier swarms to pull-request communication reduces average scores by less than 3%, whereas sharing a workspace can improve scores by up to 2x. Moreover, explicit ownership and stopping rules reduce token consumption by >33% while preserving performance. Together, these findings suggest that effective swarm scaling requires not merely more agents or richer communication, but organizational mechanisms that turn parallel effort into lasting, cumulative contributions.",
+      "published": "2026-12-18T18:16:31Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31265v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31265v1",
       "categories": [
+        "cs.AI",
         "cs.LG",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Evaluating LLM Translation into First-Order Logic: Surface Similarity and Prover Accuracy",
-      "authors": [
-        "Faith Sang",
-        "Mina Gabriel",
-        "Pei Wang"
-      ],
-      "abstract": "Neuro-symbolic reasoning systems use large language models (LLMs) to translate natural language into first-order logic (FOL) and automated theorem provers to reason over the generated formulas. The reliability of these systems depends on how accurately the generated formulas preserve the meaning of the original statements. However, it remains unclear whether commonly used evaluation metrics, such as surface similarity and prover accuracy, effectively measure translation quality. We evaluate eight open-weight LLMs on 203 FOLIO problems using Prover9. Our results show that BLEU-2 similarity between generated and reference formulas poorly predicts answer correctness (ROC-AUC of 0.45 to 0.64, where 0.50 represents chance). Six models achieve similar BLEU scores (0.521 to 0.545), yet their prover accuracy ranges from 66.5% to 78.3%. These findings remain consistent across different similarity measurements, prompts, random seeds, corrected FOLIO references, and 300 ProverQA problems. We also identify three limitations of prover accuracy: parsing choices can change accuracy by up to 11.8 percentage points, incorrect or inconsistent translations can produce correct answers, and benchmark annotation errors can distort model comparisons. In particular, reference-formula accuracy increases from 68.0% on original FOLIO to 97.0% on corrected FOLIO. Our findings demonstrate that neither surface similarity nor answer correctness alone guarantees faithful logical translation. We recommend complementing prover accuracy with answer-type accuracy, execution rates, premise consistency, documented parsing conventions, and corrected benchmark references.",
-      "published": "2026-12-11T16:05:15Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18742v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18742v1",
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.LO"
-      ]
-    },
-    {
-      "title": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models",
-      "authors": [
-        "Gennaro Gala",
-        "Johannes C. Thiele",
-        "Xin Wang"
-      ],
-      "abstract": "Scaling laws reliably predict pretraining loss of large language models (LLMs). But before deployment, they are often subject to post-training alignment and quantization, which is known to introduce substantial drifts in parameter space, leading to high variability in downstream task performances uncorrelated with the drifted pretraining loss. This makes the outcome of model quantization after post-training alignment highly unpredictable in practice, regressing from predictable scaling back to repetitive trial-and-error. Here we ask whether measurements of pretraining loss contained extra information about how well instruction-tuned and quantized LLMs would perform in downstream tasks. By means of a systematic empirical study, we show that, though the pretraining loss value itself does not explain downstream task performances, the local loss landscape, to a notably high degree, does. Our findings suggest the existence of implicit, yet easy-to-measure, higher-order pretraining loss landscape features that predict downstream task performance of post-training optimized and quantized LLMs within a model family.",
-      "published": "2026-12-11T15:36:53Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18699v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18699v1",
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ]
-    },
-    {
-      "title": "Benchmarking Language Models on Registered Clinical Trial Analyses",
-      "authors": [
-        "Denis Sidorenko",
-        "Vladimir Naumov",
-        "Maksim Kuznetsov",
-        "Stefan Pushkov",
-        "Diana Zagirova",
-        "Jianjiu Chen",
-        "Chengchen Duan",
-        "Vladimir Aladinskiy",
-        "Alex Aliper",
-        "Frank W. Pun",
-        "Alex Zhavoronkov"
-      ],
-      "abstract": "Most benchmarks for trial outcome prediction label whole trials, which needs a curator to decide whether a program succeeded. This one labels something narrower that the registry already answers: one registered statistical analysis, positive when the p-value the sponsor posted to ClinicalTrials.gov falls below 0.05, or, where no posted p-value settles it, when the reported confidence interval excludes the null. An analysis the registry does not decide stays unlabeled. The test set holds the analyses whose results were submitted in 2026, and on them we score frontier models reading the registry text alone, fine-tuned open checkpoints of several sizes, and a TF-IDF gradient-boosting baseline fitted on the same prompt. Three of the 25 beat that baseline under a paired trial-clustered bootstrap with a Holm correction, all three with reported knowledge cutoffs extending into the test window, though a difference-in-differences on that exposure finds no advantage from it, and the median model is level with it. The errors the field shares are mostly significant results called non-significant, and where they fall depends on how the label was read off the record. Accuracy pooled over the three label strata describes their mixture as much as the predictions, and the models were queried after the results had been posted, so these are retrospective scores and not forecasts. A companion study forecasts trial-level outcomes on a separate cohort of ongoing trials, committing its predictions before they read out.",
-      "published": "2026-12-11T15:29:53Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18692v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18692v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL",
-        "q-bio.QM"
-      ]
-    },
-    {
-      "title": "Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps",
-      "authors": [
-        "Hikari Otsuka",
-        "Daiki Chijiwa",
-        "Daichi Fujiki",
-        "Susumu Takeuchi",
-        "Masato Motomura"
-      ],
-      "abstract": "Linearizing causal softmax attention using random features (RFs) is a promising approach for reducing the computational and memory costs that grow with sequence length in autoregressive models. Since RF approximation replaces the exponential kernel with an inner product of random feature maps without modifying pretrained model parameters, it can in principle enable training-free attention linearization. Nevertheless, existing RF-based linearization methods have struggled to preserve pretrained model performance without additional training. To understand this gap, we theoretically analyze the limitations of approximating the exponential kernel in softmax attention with RFs. We prove that unbiased RF-based linearization suffers from unavoidable kernel-approximation errors that grow exponentially, even under practical input configurations. Furthermore, we empirically validate our theoretical results and investigate how kernel-approximation errors affect downstream task performance in training-free linearization. We find that a small number of unbiased RF-based kernel approximations with large errors can substantially contribute to downstream performance degradation.",
-      "published": "2026-12-11T14:59:58Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18631v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18631v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "musicspace: Interactive Visualization of Music Recommendation Embedding Spaces",
-      "authors": [
-        "Shober Akbari",
-        "Sebastian Kleber",
-        "Jonas Konzack",
-        "Mattis Schulte",
-        "Christoph P. Neumann"
-      ],
-      "abstract": "Music streaming platforms like Spotify rely on complex recommendation algorithms that operate in high-dimensional embedding spaces, often creating a black box effect in which neither listeners nor artists can see how tracks are surfaced, ranked, or suppressed. This opacity allows platforms to quietly abuse these algorithms, as the years-long controversy over commissioned ghost artists and the alleged Perfect Fit Content program on Spotify shows, sustainably breaking users' trust in these systems. This paper presents musicspace, an attempt at restoring that trust by letting users directly interact with these abstract embedding spaces. Rather than a ranked feed of opaque suggestions, users are given a navigable map of the full musical embeddings, making regions that ranked systems tend to leave unseen, seen, turning algorithmic recommendation into an interactive, transparent experience explorable on their own terms.",
-      "published": "2026-12-11T14:59:26Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18630v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18630v1",
-      "categories": [
-        "cs.AI",
-        "cs.HC",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Characterizing Native-Language Variation in Learner English Representations",
-      "authors": [
-        "Haein Jeon"
-      ],
-      "abstract": "Learner English varies systematically with the writer's first language (L1). Native Language Identification has shown that this variation supports accurate L1 prediction, but classification accuracy alone does not tell us how the variation appears inside a model's representations, or how much of it reduces to surface lexical cues. We ask a representation-level question instead: is L1-associated variation linearly recoverable from frozen pretrained encoders, and how much of it survives controls on corpus, topic, and surface form? We probe five encoders on essays from Write & Improve 2024 and EFCAMDAT, two learner corpora with different corpus designs. Across both corpora, all five encoders recover L1-associated information above control baselines and show consistent positive margins over a word unigram-bigram TF-IDF baseline. Monolingual and multilingual encoders perform comparably, with no consistent advantage for multilingual pretraining. Holding out writing prompts and using grammatically corrected essays each lower performance without removing the signal. In Write & Improve, stronger L1 separability is associated with specific error categories in specific L1 groups, in ways consistent with known English-L1 structural contrasts, linking representation-level separability to interpretable patterns in learner production.",
-      "published": "2026-12-11T14:36:11Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18590v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18590v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "MDO: A File Format for Teaching LLMs to Define a Design Space",
-      "authors": [
-        "Martin Lukasiewycz"
-      ],
-      "abstract": "Large language models (LLMs) readily draft technical specifications and creative scripts in Markdown, yet autoregressive generation favors immediate commitment. On open-ended prompts, an LLM silently collapses unspoken trade-offs into a single implicit path. Static prose lists leave compatibility rules and budgets unverified, whereas sequential clarifying questions force early commitment before downstream trade-offs are visible. As a remedy, this paper presents MDO, a document format, exploration interface, and authoring workflow that embeds structured design spaces inside readable Markdown. For this purpose, an LLM generates an MDO document combining discrete, numeric, and ordering decisions with conditional text sections and option metadata. Boolean and pseudo-Boolean constraints capture cross-cutting dependencies and budgets while separating model recommendations from hard feasibility. A deterministic local solver evaluates these rules in under a second without LLM round-trips, surfacing implied choices, feasible ranges, and conflicts via unit and bound propagation. A compact authoring guide prevents common syntax slips upfront, while a local validator catches and repairs remaining structural or logical errors. As users explore choices in any order and settle decisions, progressive materialization simplifies remaining conditions and folds chosen text into plain Markdown. In controlled experiments on four data-sheet tasks across five models from two families, guided authoring achieves 100% first-pass validity at lower token cost, while open-ended authoring with a mid-tier reasoning model across 16 tasks reaches 90.6% first-pass validity (100% after one repair) and steers spaces from 25 to 10,000 feasible configurations. The open-source MDO implementation is available at https://github.com/axiomfab/mdo.",
-      "published": "2026-12-11T14:30:02Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18582v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18582v1",
-      "categories": [
-        "cs.AI",
-        "cs.HC"
-      ]
-    },
-    {
-      "title": "Coordinating RL Agents through Scalable Inference-Time Search",
-      "authors": [
-        "Daniel Rajaonarivonivelomanantsoa",
-        "Oussama Hidaoui",
-        "Refiloe Shabe",
-        "Noah De Nicola",
-        "Claude Formanek",
-        "Ruan de Kock",
-        "Sasha Abramowitz",
-        "Omayma Mahjoub",
-        "Arnol Fokam",
-        "Simon Du Toit",
-        "Asim Osman",
-        "Siddarth Singh",
-        "Ulrich Mbou Sob",
-        "Willie Brink",
-        "Arnu Pretorius",
-        "Felix Chalumeau"
-      ],
-      "abstract": "Multi-Agent Reinforcement Learning (MARL) is a powerful approach to large-scale systems control, such as power grids and traffic networks, where dozens to hundreds of agents must coordinate effectively. Furthermore, such systems often operate in digital or simulated settings, which allows for inference-time search to significantly improve upon zero-shot performance. A current leading approach in this setting is COMPASS, which builds a continuous family of policies conditioned on latent vectors that can be efficiently searched at test time, but requires all agents to share a single latent vector, limiting the space of reachable joint policies. We introduce ATLAS, a simple extension in which each agent conditions on its own latent vector while still optimising a joint objective. This expands the searchable policy space at negligible computational cost and requires no additional training. ATLAS consistently sets a new state-of-the-art on a benchmark of 14 scenarios across three environments, scaling to teams of up to 200 agents, widely out of distribution. Crucially, its lead sharpens with team size and compute, reaching up to a 45% performance gain at scale.",
-      "published": "2026-12-11T14:25:58Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18577v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18577v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI",
         "cs.MA"
       ]
     },
     {
-      "title": "Who Gets the Better Model? Opportunity-Aware LLM Routing Under a Shared Premium Budget",
+      "title": "Discovery of Adversarial Endgame Chess Positions",
       "authors": [
-        "Ting Zhou",
-        "Hongtao Lv",
-        "Lei Liu"
+        "Jonathan Rosenthal",
+        "Ananth Shreekumar",
+        "Ruoyu Song",
+        "Raymond Muller",
+        "Zengxiang Lei",
+        "Z. Berkay Celik"
       ],
-      "abstract": "Large language model (LLM) services often serve multiple users under a shared premium budget. This creates a distinct online routing problem: assigning a request to a premium model reduces the budget available to other users, while future requests and their potential upgrade gains remain unknown. Existing routers optimize quality-cost trade-offs at the request or workload level but do not explicitly coordinate premium access across users over time. To address this gap, we formulate a shared-premium-budget routing problem and introduce PBShareRouter (Premium-Budget Sharing Router), a lightweight online routing controller that applies primal-dual control to premium-model allocation. PBShareRouter defines a request's upgrade opportunity as the largest quality gain over the default across premium tiers and scores candidate models using predicted gains and charges. A global budget dual paces spending over elapsed time, while user-specific opportunity duals prioritize users with accumulated coverage deficits. Experiments on RouterBench and SPROUT with Oracle and learned action values show that PBShareRouter achieves the highest average response quality and lower-tail opportunity coverage across all six dataset-predictor settings when averaged across request volumes and multi-user workloads.",
-      "published": "2026-12-11T14:17:51Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18560v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18560v1",
+      "abstract": "Modern chess engines are widely treated as ground-truth oracles, yet in specific adversarial positions they choose moves that change the game-theoretic outcome. Because the state space is vast and errors are sparse, we study query-efficient discovery and analysis of such errors using endgame tablebases as a mathematical ground truth. Our core contribution is a data-driven characterization of the error landscape: adversarial positions are not uniformly distributed but instead form dense local clusters. For Stockfish, the probability of finding an adversarial position in the neighborhood of a known error is 13x to 46x the base rate. The effect is not an artifact of one engine, one search paradigm, or one game: it persists under Monte Carlo tree search and in other games (International Draughts and Xiangqi). Guided by this structure, we introduce Adversarial Search via Local Exploration (AS-LE), a hybrid sampling algorithm that combines global exploration with targeted local search. AS-LE discovers 1.65x to 4.1x as many unique adversarial positions as the strongest of the combinatorial search and learned baselines we adapt from other domains. Transferability separates shared errors from engine-specific ones: adversarial positions transfer readily between the engines Winter and Floyd, while the errors of the top-rated engine Stockfish are idiosyncratic. We further show that discovery does not require a tablebase, or any engine stronger than the one under audit: a proxy oracle built from the target engine's own per-move win/draw/loss labels, computed with a larger search budget, retains most true errors at usable precision. Finally, we close the loop from audit to repair: finetuning Winter's evaluation network on AS-LE's own discoveries leaves it measurably harder to attack, with AS-LE finding 16-26% fewer positions against the repaired engine at no measurable cost in playing strength.",
+      "published": "2026-12-18T17:59:10Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31237v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31237v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "LLM as a Privacy Agent: Investigating Interdependent Privacy Decisions",
+      "authors": [
+        "Wesley H. Kwan",
+        "Fabiha Neaz",
+        "Dev Mayank Thakkar",
+        "Rakibul Hasan"
+      ],
+      "abstract": "Large language models (LLMs) are increasingly being considered to be used as privacy agents, making data-sharing decisions on behalf of their owners. However, in many cases, data subjects may include other people in addition to the owner. This gives rise to interdependent privacy (IDP), a condition in which an individual's privacy is affected not only by their own decisions but also by the data-sharing behaviors of others. As LLMs increasingly make privacy decisions, it is crucial to understand if their privacy assessments vary when the data subject is their owner versus other people, and what contextual factors may explain such variations. In this work, we investigate whether LLMs make different privacy decisions for IDP and non-IDP scenarios, how contextual factors influence these decisions, and whether persona prompting can align LLM agents' decisions with their principals' preferences. We developed 1620 vignettes depicting real world data-sharing scenarios, with matched pairs for IDP and non-IDP conditions, and by systematically varying contextual factors. On this set, we evaluated four open-weight, instruction-tuned LLMs; experimental conditions included the baseline and four personas representing different attitudes towards others privacy. We find that LLMs are generally privacy conservative, and they exhibit nuanced understanding of contextual factors as demonstrated by comprehensive analysis of how those factors and their interactions affect LLM decisions. These findings shed light on LLMs decision-making process, and how to change that through personas to match the privacy preferences of their users.",
+      "published": "2026-12-18T17:39:25Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31206v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31206v1",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CY",
+        "cs.HC"
+      ]
+    },
+    {
+      "title": "Paper2ALE: Synthesizing Verifiable Long-Horizon Agents' Last Exam-Style Tasks from Research Papers",
+      "authors": [
+        "Ruihua Luo",
+        "Yuan Guo",
+        "Jiaxuan Li",
+        "Yilong Chen",
+        "Jiani Wu",
+        "Jie Xu"
+      ],
+      "abstract": "Agents' Last Exam (ALE) evaluates AI agents on realistic, expert-level workflows with verifiable outcomes, but its reliance on experts for task construction limits scalability. We propose Paper2ALE, an AI agent system that automatically generates verifiable, long-horizon scientific tasks from research papers, code, and data. Paper2ALE adopts a multi-step, multi-shot approach to reproduce experiments, using execution logs to diagnose failures and verified intermediate results to repair and retry failed steps. It then constructs task-specific verifiers that assess numerical accuracy and protocol compliance based on reproduction evidence. Across 24 workflows from nine papers in numerical methods and optimization, 18 Paper2ALE tasks pass expert review directly (compared with 13 for independent best-of-three synthesis), with four additional tasks passing after minor edits. With one rollout per task, the best of five frontier agent systems passes only 10 of the 22 tasks, revealing three key scientific failure modes, namely protocol violations, upstream error propagation, and inconsistencies between reasoning and execution.",
+      "published": "2026-12-18T17:23:03Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31191v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31191v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Thaw: A Continuous-Time World for Cooperative AI Research",
+      "authors": [
+        "Jeffrey Kent",
+        "Robert Ronan",
+        "Gerasimos Lampouras"
+      ],
+      "abstract": "While a language model on a team is reasoning, its teammates keep acting and the world keeps changing. Existing environments either pause the world while an agent thinks or are built for trained policies acting at a fixed rate, so the cost of deliberation and the demands of cooperation are rarely studied together, and seldom with humans on the same team. We introduce Thaw, an open, deterministic, continuous-time world in which a team of scientists keeps a remote outpost supplied. A scenario file sets the world, and a clock mode sets how much time passes while each agent decides. Task modifiers include limited sight, messaging, a changing economy, threats that require joint action and a covertly harmful teammate; each can be compared with a reference scenario. Each seat on the team can be held by a language model, a trained policy, a scripted program or a person. In experiments with six language models, behavior measures show that models can survive threats without repelling them jointly, a distinction survival scores alone miss. On a fast supply task, longer delays reduce survival even when drawn independently of the current decision. The simulator, scenarios, adapters and run records are open source.",
+      "published": "2026-12-18T17:12:45Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31169v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31169v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "cs.MA"
+      ]
+    },
+    {
+      "title": "AI Negotiators on eBay: Market Data versus General Intelligence",
+      "authors": [
+        "Matt Backus",
+        "Dirk Bergemann",
+        "Soheil Ghili",
+        "Jianliang He",
+        "Xinyang Hu",
+        "Ralvi Isufaj",
+        "Nitzan Mekel-Bobrov",
+        "Alex Nus",
+        "Bruce Wen",
+        "Zhuoran Yang"
+      ],
+      "abstract": "We build AI negotiators for a real market, eBay's Best Offer platform, and measure them against the humans who trade there. Using millions of negotiations, we first fine-tune a language model to reproduce how buyers and sellers bargain and what they write. This clone of the market matches held-out negotiations closely and serves as our laboratory: in it we bound traders' unobserved reservation prices, put frontier large language models (LLMs) in the place of human traders, and train a small negotiator of our own by reinforcement learning. Frontier LLMs out-negotiate the human traders they face. Yet a four-billion-parameter model trained against the clone improves, as a seller, on both frontier play and the human sellers. Its edge is knowledge of the market, which it turns into better prices, not more deals: it opens firm and concedes later, a strategy human sellers do not follow and the real negotiations show to pay. Good AI negotiation is thus likely to be cheap and widespread, and a market's private data are likely to earn rents in the agentic economy that general intelligence does not compete away.",
+      "published": "2026-12-18T17:11:48Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31168v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31168v1",
+      "categories": [
+        "econ.GN",
+        "cs.AI",
+        "cs.GT",
+        "cs.MA"
+      ]
+    },
+    {
+      "title": "Villanova-2B: European Open Multilingual and Multimodal Language Models",
+      "authors": [
+        "Stefano Simonazzi",
+        "Kamyar Zeinalipour",
+        "Matteo Gabburo",
+        "Daniela Baiamonte",
+        "Elena Fano",
+        "Andrea Zugarini"
+      ],
+      "abstract": "The rapid progress of large language models has been concentrated in English-centric, often closed systems, leaving many European languages underserved and limiting the transparency, sovereignty, and reproducibility that open development affords. To help close this gap, we present Villanova-2B, a family of open language models focusing on five European languages (English, German, French, Italian, and Spanish), spanning text and vision-language understanding. We describe the full development pipeline: the pre-training of a 2.4-billion-parameter base model on 4.4 trillion tokens across three sequential phases; an instruct model obtained via Supervised Fine-Tuning on a curated multilingual mixture of 1.7M instruction-response pairs; and a Vision-Language model trained with a two-stage LLaVA-style recipe spanning general and document VQA, diagram understanding, captioning, and multilingual visual instruction following. A central concern across every stage is licensing compliance: we audit and, where necessary, regenerate training data to exclude content produced by proprietary models whose terms prohibit their use for pre-training, relying only on permissively licensed open-weight models, so that all released checkpoints are suitable for both research and commercial use. Villanova-2B-Base-2603 achieves the highest multilingual benchmark average among open models of comparable size, Villanova-2B-2603 leads all fully open models, and Villanova-2B-VL-2603 constitutes the first European licensing-audited vision-language model at this size. We report the architectural choices, training strategies, and benchmark evaluations for each stage, and release all resulting checkpoints to support transparent reuse and adaptation by the community.",
+      "published": "2026-12-18T17:01:01Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31152v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31152v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Certified Taps: Private White-Box Monitoring for Agentic Supply Chains",
+      "authors": [
+        "Mark Chen",
+        "Andrés Fábrega",
+        "James Austgen",
+        "Samuel Breckenridge",
+        "Amy Zhao",
+        "Dani Vilardell",
+        "Sarah Allen",
+        "Giulia Fanti",
+        "Ari Juels"
+      ],
+      "abstract": "Frontier machine learning (ML) labs today increasingly rely on white-box monitoring mechanisms for runtime safety interventions. Such mechanisms introspect into the internals of a model, allowing for more accurate and cost-effective safety decisions. However, modern agentic systems are assembled via complex software supply chains, that combine components from many different providers. Deploying white-box mechanisms across multi-provider agentic systems remains a challenge, as component providers might not offer honest, untampered access to them. As a result, unlike those of frontier labs, safety mechanisms for agentic supply chains are mostly black-box, i.e., oblivious to the internal state of components sourced from other parties. We introduce certified taps (CTs), a new class of white-box monitoring mechanisms that can be securely exposed by an agent or model provider to a downstream relying user to facilitate secure composition of agentic components. CTs carry evidence for relying users that: (1) the underlying CT monitoring mechanism has undergone a third-party evaluation in a protocol that cannot be subverted by a cheating agent provider, and (2) the agent and its CT are deployed without tampering or modification during runtime. Conversely, for agent providers, CTs ensure agent confidentiality, revealing no direct information about agent or model internals. We provide a simple, general-purpose framework for CT construction from any white-box monitoring mechanism. We prove the security of our framework in a cryptographic security model, and use trusted execution environments (TEEs) to experimentally demonstrate our framework's practicality.",
+      "published": "2026-12-18T16:52:20Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31144v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31144v1",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "CulturalSynth: Bridging the WEIRD Gap for More Equitable Cross-Cultural Opinion Predictions",
+      "authors": [
+        "Haijiang Liu",
+        "Chao Gao",
+        "Muzhi Zhou",
+        "Daniel Hershcovich",
+        "Jinguang Gu"
+      ],
+      "abstract": "As large language models become global infrastructure, predicting balanced cross-cultural human opinion distributions is critical for equitable social simulation. However, current LLMs underperform on distributional prediction in non-WEIRD (Western, Educated, Industrialized, Rich, Democratic) countries because they lack verifiable cultural grounding and coherent rationales that connect context to predictions. We introduce Cultural Synthesis (CulturalSynth), a coupled knowledge--reasoning system that combines structured cultural knowledge distillation with preference-guided rationale synthesis to bridge this gap. CulturalSynth distills external knowledge into eight sociologically grounded cultural perspectives, generates preference-filtered chain-of-thought rationales, and releases CulturalSynth-WVS, a simulatable dataset of 15,040 culturally grounded country-question pairs covering 65 countries, augmented with post-hoc rationales for reproducible cross-cultural social simulation. Models fine-tuned on CulturalSynth-WVS achieve over 30% relative gains in 1-Jensen--Shannon divergence (1-JSD) and earth mover's distance (EMD), together with a 32% reduction in worst-case cross-cluster dispersion (the performance gap between the best- and worst-performing country clusters) on the World Values Survey, with transferable gains on Hofstede's Values Survey Module. Robustness check reveals a residual cultural/equity contribution of +0.09 to +0.13 in 1-JSD, confirming that the proposed pipeline contributes measurable equity value.",
+      "published": "2026-12-18T16:44:57Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31127v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31127v1",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CY"
+      ]
+    },
+    {
+      "title": "A scalable architecture for learning economic world models",
+      "authors": [
+        "Arnau Quera-Bofarull",
+        "Sebastian Towers",
+        "Sophia Davies",
+        "Maarten Scholl",
+        "José Moran",
+        "François Lafond",
+        "Luca Mungo",
+        "Anton Pichler",
+        "Dan Eichelsdoerfer",
+        "Eric Beinhocker",
+        "J. Doyne Farmer"
+      ],
+      "abstract": "The economy is an evolving self-organized complex adaptive system for which improvements in prediction and control would enable better public policy, business, and financial decisions. Despite this, the accuracy of macroeconomic forecasts has hardly improved in the last fifty years. While the AI revolution has led to breakthroughs in many other domains, this has not yet happened in economics. This paper discusses the challenges in applying machine learning and inference to economic phenomena and then proposes a methodology for constructing economic world models that can potentially make learning and model development scalable with computation. Our architecture has five elements: (1) an ontology expressing prior knowledge in a shared language for economic entities and interactions; (2) a perception layer connecting the ontology to real-world measurements; (3) a mechanism library with building blocks such as market clearing algorithms and behavioral models; (4) simulators constructed by composing elements in the library; (5) inference engines trained on simulations to infer hidden states and predict outcomes under alternative decisions. It also has three functional feedback loops: a control loop, a learning loop to improve models within a given family, and a meta-learning loop to guide and evaluate computational search over structural model revisions. Together, these elements couple learning from simulated economies with an evidence-grounded search for better models. We discuss our progress in applying this architecture to electricity markets and sketch how this approach could create a comprehensive model of the global economy.",
+      "published": "2026-12-18T16:42:17Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31123v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31123v1",
+      "categories": [
+        "cs.AI",
+        "econ.GN",
+        "stat.ML"
+      ]
+    },
+    {
+      "title": "SAE-Locked LoRA: Edit-Specific Sparse-Feature Gradient Routing for Low-Interference Knowledge Editing",
+      "authors": [
+        "Rifat Rafiuddin",
+        "Faria Zarin Subah"
+      ],
+      "abstract": "Knowledge edits should change a requested behavior without perturbing unrelated behavior, yet a low-rank adapter can alter broad internal directions despite updating few parameters. We introduce SAE-Locked LoRA, which uses a frozen sparse autoencoder as an edit-specific coordinate system for LoRA optimization. Normalized edit-loss gradients select the smallest bounded latent set covering a target attribution mass; only the edit gradient is routed through this fixed set, while preservation gradients use a separate unmasked pass. On CounterFact, the method retains comparable success to vanilla LoRA (99.6 versus 99.8), improves locality (89.5 versus 63.7), and reduces KL drift (0.16 versus 0.65). Under an objective-matched comparison it gains 7.5 locality points over PCA (95% CI [6.7, 8.3]). It reaches 49.8 exact match and 28.5 micro correct_flip on matched ReCoE and retains 91.8% success after 100 sequential edits, versus 18.2% for MEMIT and 8.4% for vanilla LoRA. Cross-backbone and bypass-path tests support the routing mechanism while delimiting its architectural scope.",
+      "published": "2026-12-18T16:32:27Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31107v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31107v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Physiological world models need an explicit model of observation",
+      "authors": [
+        "Nicholas Konz",
+        "Geffen Cooper",
+        "Jie Peng",
+        "Tianlong Chen",
+        "Radu Marculescu"
+      ],
+      "abstract": "Physiological world models (PWMs) represent a person's evolving internal physiological state from incomplete measurements. By predicting how variables such as blood pressure, heart rate, or glucose evolve between observations and respond to treatments, behavioral changes, or environmental exposures, PWMs could anticipate clinically significant physiological changes. Yet, clinical decisions, sensor conditions, and resource constraints also shape which measurements are obtained, when, and how reliably they reflect the underlying state. PWMs must therefore couple a transition model of physiological dynamics with an observation model of measurement acquisition, availability, and quality. Jointly modeling these components can improve state estimation during measurement gaps, improve prediction reliability under changing acquisition conditions, and guide the allocation of limited sensing resources. Evaluating these capabilities requires distinguishing acquisition, inference, and response errors that simple agreement with recorded measurements can obscure. Ultimately, we envision PWMs informing both measurement and treatment decisions to anticipate physiological changes and improve health outcomes.",
+      "published": "2026-12-18T16:21:39Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31082v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31082v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "eess.SP"
+      ]
+    },
+    {
+      "title": "Governed Generation Compared Against High-Quality Instructional Materials: An Expert Test of Grade 6 Mathematics Lessons",
+      "authors": [
+        "Jason Schweid",
+        "Peter Coe",
+        "Lisa Keller",
+        "Laurence Holt"
+      ],
+      "abstract": "Resolve is a curriculum engine. It builds explicit curriculum blueprints from libraries of psychometric, cognitive science, and instructional design specifications, and then uses large language models to generate lessons, supports, and assessments. We call this governed generation. Its specifications build on cognitive diagnostic assessment in the evidence-centered design tradition. Governance makes every part of a lesson traceable. Before such an engine can matter, it must be shown that governance does not inhibit the production of good lessons. In an initial evaluation, 14 experienced mathematics coaches compared 40 quasi-blinded pairs of Grade 6 lessons. Each pair set a Resolve lesson beside a lesson from one of two widely adopted high-quality instructional materials (HQIM), Illustrative Mathematics or Eureka Math. The evaluation had two goals. The first was usability: coaches judged each lesson for a first- or second-year teacher with ten minutes to prepare. We fixed the bar in advance: Resolve rated about the same or better in at least 60% of pairs. Coaches rated Resolve about the same or better in 28 of 40 pairs (70%; bootstrap 95% CI 55-83%), a result consistent with equal usability. The second goal was quality: coaches judged each lesson in their own view, and we report these judgments descriptively. Coaches judged Resolve higher in quality than Eureka Math (10 pairs to 1, with 2 ties) and did not reliably distinguish it from Illustrative Mathematics (Resolve higher in 8 pairs, Illustrative Mathematics in 11, with 8 ties). The study is too small to rule out a modest difference in favor of Illustrative Mathematics. In this study, governance did not prevent lessons that coaches judged comparable to HQIM. The study does not show that governance improved the lessons, whether the unit is coherent as a whole, or whether students learn from it.",
+      "published": "2026-12-18T16:21:08Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31081v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31081v1",
+      "categories": [
+        "cs.CY",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Syxplain: A language-model agent system for interpretable equation discovery with symbolic regression",
+      "authors": [
+        "Patrik P. Süli",
+        "Gergő Szabó",
+        "György Eigner",
+        "Nándor Fodor",
+        "Roland Hollós"
+      ],
+      "abstract": "Usually, finding a numerical relationship in tabular data means discovering the structure and the parameters of an equation at the same time, while minimising the misfit between the model and the data. Symbolic regression performs this search, but it needs expert configuration, a low error alone can favour an equation that fits for the wrong reason, and a formula is not interpretable on its own. Syxplain is an open-source web application that finds candidate equations and selects among them using the scientific context. A large language model (LLM) agent configures and steers PySR and sparse identification of nonlinear dynamics (SINDy) searches without access to known equations, and these searches only propose candidates. Numerical code fits each candidate, excludes those that conflict with the context or with the literature (retrieved by an LLM web search or supplied by the user), and ranks the rest by cross-validated error. The recommended equation is scored on a holdout, checked against a noise ceiling and known equations, and explained by an LLM with reference to the literature. The searches run locally or as jobs on a Slurm high-performance computing cluster, and users work through a web interface or a REST API. Through the Model Context Protocol (MCP) endpoint, any MCP-capable assistant or agent system can call Syxplain as a tool. Three use cases, started through this endpoint, on synthetic coating-line data, soil chemistry data and a river-temperature time series, show the Syxplain workflow.",
+      "published": "2026-12-18T15:57:22Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31030v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31030v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "cs.SE"
+      ]
+    },
+    {
+      "title": "Thinking Slow about Ethics: Theory of Mind and the Limits of Neural Moral Reasoning",
+      "authors": [
+        "Jessica Ciupa",
+        "Nijesh Upreti",
+        "Vaishak Belle",
+        "Chris Sypherd",
+        "Ambrose Brown"
+      ],
+      "abstract": "Kahneman's distinction between automatic System~1 and deliberative System 2 reasoning offers a unifying, functional frame for three open problems in ethical AI: measuring what large language models do, verifying when their reasoning is auditable, and specifying the cognitive structure moral agency requires. We argue as a hypothesis extending Kahneman's framework, as previously applied to reasoning in AI, arguing that moral coordination between agents cannot be reduced to an individual-agent capacity: System 2-like deliberation in this relational sense is engaged when we model another agent's beliefs, desires, and intentions. Theory of Mind is therefore a constitutive mechanism of moral reasoning, a substantial domain though not the whole of moral reasoning. Systems lacking verifiable Theory of Mind across the full belief-desire-intention triad cannot perform the recognition that this form of moral coordination requires. They are not immoral but incomplete with respect to it, and that incompleteness is, for belief and conditionally for desire, measurable within the framework we propose.",
+      "published": "2026-12-18T15:52:48Z",
+      "abstract_url": "http://arxiv.org/abs/2612.31018v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31018v1",
       "categories": [
         "cs.AI"
       ]
     },
     {
-      "title": "PoSE: Complementary Predictive and Structural Energies for Time Series Anomaly Detection",
+      "title": "MedCOBE: Diagnosing LLMs' Collaboration Failures before Clinical Deployment",
       "authors": [
-        "Manikandan Ravikiran",
-        "Aditi Gautam"
+        "Kai Tzu-iunn Ong",
+        "Juhyun Park",
+        "Eun Young Choi",
+        "Seung-won Hwang",
+        "Daye Nam",
+        "Jinyoung Yeo"
       ],
-      "abstract": "When a persistent anomaly enters a forecaster's input context, the forecast can begin to follow it, reducing the prediction error used to detect it. We introduce Point and Shape Evidence (PoSE), a source-fitted detector that combines predictive energy with deviations in multiscale window statistics. We characterize how much predictive energy can remain under bounded forecast adaptation and identify a component that forecast changes cannot cancel. Across three frozen forecasting foundation models, PoSE improves the precision--recall volume under the surface from 0.29--0.30 to 0.38--0.39 on TSB-AD-U and average precision from 0.18--0.20 to approximately 0.34 on EasyTSAD, relative to plain forecast error. On EasyTSAD, PoSE with Chronos-2 also improves average precision by 0.062 over a forecaster-free structural baseline. Multivariate results are mixed, and PoSE requires a clean target history for normalization.",
-      "published": "2026-12-11T14:14:12Z",
-      "abstract_url": "http://arxiv.org/abs/2612.18552v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18552v1",
+      "abstract": "Large language models are increasingly deployed as collaborative partners in the clinical domain, supporting clinicians through interaction. Yet their evaluation often relies on MedQA-style benchmarks that assess LLM knowledge in non-interactive, standalone settings. This evaluation-deployment gap raises a question: does an LLM's standalone performance reflect its ability to support clinicians through interaction? Across 20 LLMs, we observe large performance drops in deployment-like interactions, even on cases that the LLMs can solve in standalone settings (e.g., Claude-Opus-5 exhibits an 11.4% drop in decision accuracy). This shows that standalone evaluation alone is not sufficient to anticipate LLMs' failures in deployment. To address deployment-time failures before deployment, we introduce MedCOBE, a simulation sandbox that evaluates LLMs via deployment-like clinician-AI interactions. MedCOBE quantifies LLMs' interaction behavior: ability to properly react to clinician input in interaction, while isolating failed behavior from knowledge limitations. The MedCOBE score correlates more strongly with collaboration outcomes than standalone accuracy does (rho = 0.820 vs. 0.409). Moreover, MedCOBE produces behavioral profiles that reveal each LLM's interaction tendencies associated with failed collaboration, i.e., frequent sycophancy towards incorrect clinician hypotheses or obstruction of correct ones. We further show that these profiles can enable targeted mitigation of collaboration failure at both model and system levels, establishing MedCOBE as both an evaluation design and an actionable insight for safer deployment in clinical contexts.",
+      "published": "2026-12-18T15:38:25Z",
+      "abstract_url": "http://arxiv.org/abs/2612.30989v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30989v1",
       "categories": [
-        "stat.ML",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "LLM-based Multi-Agent Coordination for Supply Chain Disruption Recovery under Partial Information",
+      "authors": [
+        "Ge Zheng",
+        "Guangya Hao",
+        "Lea Karbevska",
+        "Alexandra Brintrup"
+      ],
+      "abstract": "Supply chain disruption recovery requires timely coordination among firms with partial information. We investigate large language model (LLM)-based coordination in simulated production recovery involving a buyer, supplier, and carrier. We evaluate three LLM-based multi-agent settings (baseline, decision aids, and decision aids with guardrails) against a rule-based benchmark using 192 disruption cases. Baseline LLM agents incur higher operating costs than the benchmark. The setting with decision aids reduces cost-inefficient recoveries but increases missed recovery opportunities. Guardrails reduce costs relative to decision aids alone, but identifying the least-cost recovery package remains challenging. This highlights the importance of information acquisition and action constraints.",
+      "published": "2026-12-18T15:37:46Z",
+      "abstract_url": "http://arxiv.org/abs/2612.30988v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30988v1",
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Beyond AI for Software Engineering: When Agent Skills Leave the Codebase",
+      "authors": [
+        "Matteo Vaccargiu",
+        "Giuseppe Destefanis",
+        "Daniel Graziotin"
+      ],
+      "abstract": "Generative AI reaches people as patients, clients, and citizens, and software agents extend what it does for them through skills: natural-language instruction files that tell an agent what to do and when. The skill format was designed for software engineering (SE) tasks and carries none of the review that SE applies to code, yet millions of skill files have appeared on GitHub, and which domains they serve is unknown. If skills encode procedures from medicine or law, the format has reached people who hand professional tasks to agents and who may not be able to check what a skill instructs. We select 253,002 skills from the GitSkills dataset with a domain-keyword filter, classify them into the OECD Fields of Research and Development with zero-shot large language model prompting validated against manual annotation, and compare how widely skills in each field are copied and how often they are revised. We find that (i) 40.8% of these keyword-selected skills target professional domains outside SE, led by the social sciences, followed by the humanities, medicine, and the natural sciences; (ii) these skills resemble SE skills in structure but, in most fields, are copied to more repositories and revised less often; and (iii) medical skills are the least revised of any field. Skills on GitHub thus carry procedures from professional domains in a format that records no domain review. The format and the practices that could govern it both belong to software engineering; the review must come from the professions.",
+      "published": "2026-12-18T15:01:37Z",
+      "abstract_url": "http://arxiv.org/abs/2612.30917v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30917v1",
+      "categories": [
+        "cs.SE",
         "cs.AI",
-        "cs.LG"
+        "cs.CY"
       ]
     }
   ]
