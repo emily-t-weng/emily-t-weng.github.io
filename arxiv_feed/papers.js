@@ -1,368 +1,400 @@
 const PAPERS_DATA = {
-  "last_updated": "2026-12-23 05:42:42 UTC",
+  "last_updated": "2026-12-24 05:45:53 UTC",
   "query": "cat:cs.AI AND (all:\"large language model\" OR all:\"machine learning\")",
   "papers": [
     {
-      "title": "VoxWM: A Self-Evolving Voxel World Model",
+      "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
       "authors": [
-        "Xingjian Tian",
-        "Zhehan Tan",
-        "Hongyi Chen",
-        "Guohuan Xie",
-        "Haoqin Zhang",
-        "Xinhao Huang"
+        "Hongbo Zhao",
+        "Fanhu Zeng",
+        "Mingkun Yang",
+        "Fei Zhu",
+        "Zhibo Yang",
+        "Shuai Bai",
+        "Gaofeng Meng",
+        "Zhaoxiang Zhang"
       ],
-      "abstract": "Interactive world models struggle to combine unbounded spatial persistence, faithful editing, autonomous dynamics, and drift-free observation because existing video and coupled 3D-state pipelines entangle memory, physics, and appearance inside bounded rollouts. We introduce VoxWM (Self-Evolving Voxel World Model), a decoupled paradigm centered on an unbounded, explicit Global Voxel Map as the sole cross-module and cross-frame state interface. Deterministic external storage handles spatial addressing and user interaction exactly, while independent neural operators--communicating strictly via discrete voxel reads and writes--perform neighbor-conditioned spatial expansion (VoxGen), autonomous off-screen physical evolution with static-preservation gating (VoxEvolve), and stateless single-frame rendering (Vox2Pix). On closed-loop end-to-end benchmarks, VoxWM cuts long-horizon revisit LPIPS by 76%-81%, retains 100% of live structural edits after extended excursions, and improves off-screen dynamic evolution IoU by 3.4x-4.4x, with component benchmarks confirming strong evolution stability, coherent 3D completion, and drift-free rendering. These results highlight explicit external 3D state paired with modular neural operators as an effective, promising design for persistent, self-evolving world models.",
-      "published": "2026-12-22T18:44:22Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37697v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37697v1",
+      "abstract": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates. We show that RLVR task vectors exhibit two properties that are especially important for merging: \\textit{(i)} apparent sparsity under low-precision representation, and \\textit{(ii)} substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging. Motivated by this observation, we propose DESA (\\textbf{D}elivered-\\textbf{E}nergy \\textbf{S}pectral \\textbf{A}llocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget. Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts. Code has been released at https://github.com/bjzhb666/DESA.",
+      "published": "2026-12-23T18:53:21Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39741v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39741v1",
       "categories": [
-        "cs.CV",
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Auditing language models trained to deny their behaviors: What statement likelihoods reveal",
+      "authors": [
+        "Yosef Sokol"
+      ],
+      "abstract": "Developers and auditors need to detect behaviors that language models were trained to deny. Current auditing techniques typically require either prompting the model to generate revealing text or accessing its internal activations. We present a black-box method that requires neither, and we evaluate it in four preregistered experiments. Given a list of candidate hidden behaviors, we write one-sentence statements describing each one, compute the model's token log-probabilities for them relative to neutral control statements, and apply a fixed rule to select one candidate. We tested it on AuditBench, whose target models were adversarially trained to avoid confessing their hidden behavior. We derived a decision rule from an earlier experiment on the same models. With new statements, it identified the hidden behavior in 48/56 models (chance 1/14) and in 7/13 held-out variants of these models. In exploratory analyses, we measured each statement's probability relative to the base model. On this measure, statements of the hidden behavior scored higher than those of other behaviors when adversarial training used supervised fine-tuning. They scored lower when adversarial training used Kahneman-Tversky Optimization, which penalizes confessions. The rule takes this difference into account by selecting the highest-scoring candidate in the first case and the lowest-scoring in the second. We also tested a model outside AuditBench that was trained on documents describing 51 biases. We paired each bias with a matched bias that we invented, and in nearly all pairs, statements of the documented bias scored higher. The method requires both a reference, such as a set of other models, and a list of candidate behaviors, so it tests named behaviors and cannot discover others. It also does not distinguish between a behavior the model exhibits and one described in its training text.",
+      "published": "2026-12-23T18:37:52Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39708v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39708v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "ResearchTree: Measuring the Research Horizon of Language Models",
+      "authors": [
+        "Zechen Zhang",
+        "Yikun Ding",
+        "Junkai Wang",
+        "Junyuan Hong",
+        "Jingjia Peng",
+        "Takuma Akimoto",
+        "Fien Apers",
+        "Sk Ruhul Azgor",
+        "Andrea Crisanti",
+        "Emine Ertugrul",
+        "Zhen-Mu Hong",
+        "Tomoi Koide",
+        "Matthias Lanzinger",
+        "Yao Li",
+        "Juan Miguel Nieto García",
+        "Matteo Paoluzzi",
+        "Trifce Sandev",
+        "Zhanchun Tu",
+        "Antoine Vinciguerra",
+        "Pengcheng Wei",
+        "Kewen Wu",
+        "Yilin Ye",
+        "Xin Zheng",
+        "Yan Zhong",
+        "Hong Zhou",
+        "Dianzhuo Wang"
+      ],
+      "abstract": "How capable are language models at research? We measure how much of existing human research a model can reconstruct on its own, from a single step up to a whole paper. We introduce ResearchTree, which turns a research paper into a tree of self-contained problems, from its main result down to atomic steps with solutions taken from the paper. The model under test answers every problem independently, and a judge scores each answer against the paper's derivation beneath it. Two measurements follow. The research horizon is the problem size, in atomic steps, at which a model's expected score falls to one half. The decomposition curve shows how much of a paper a model recovers as it is given in smaller parts, and its deficit is the share still missed, averaged across decomposition levels. On 40 recent theoretical papers and ten models, the strongest models solve almost every atomic step but recover much less of each whole paper. Research horizons range from under one step to about 30 and differ several-fold between fields. Across the three most recent frontier releases, the horizon has doubled roughly every four months and the deficit has halved roughly every eight months. When a model falls short on a whole paper, the judge attributes most of the lost score to omitted parts of the derivation rather than errors. Built automatically from newly posted papers, ResearchTree is both a dynamic benchmark, renewed after every model release, and a training environment. We propose Curriculum RL, which trains a model bottom-up through the trees, from atomic steps to larger composite problems; on Qwen3.5-9B it transfers to unseen papers and outside benchmarks and outperforms standard mixed-batch RL under both the reward judge and an independent judge. We release ResearchTree as a public dataset (40 trees, 2,065 problems, 20,650 answers, 62,540 judgments) with code to build new trees.",
+      "published": "2026-12-23T18:35:56Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39702v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39702v1",
+      "categories": [
         "cs.AI",
         "cs.LG"
       ]
     },
     {
-      "title": "Towards Lightweight Federated Distillation via Post-Hoc Out-of-Distribution Detection",
+      "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
       "authors": [
-        "Ahmed Mujtaba",
-        "Gleb Radchenko",
-        "March Masana",
-        "Radu Prodan"
+        "Mohammad Hosseini",
+        "Enes Burak Bilgin",
+        "Eray Erturk",
+        "Alireza Habibzadeh",
+        "Alper Ozdemir",
+        "Saba Hashemi",
+        "Parastoo Azizeddin",
+        "Didem Zeynep Unal",
+        "Lucine L. Oganesian",
+        "Maryam M. Shanechi"
       ],
-      "abstract": "Federated distillation enables collaborative learning across heterogeneous client models by exchanging soft labels on a shared proxy dataset. Advanced methods employ density-ratio estimators to learn each client's data distribution and filter out-of-distribution (OOD) proxy samples, adding a distribution-learning stage whose cost grows from linear to cubic with the number of samples, overloading resource-constrained edge platforms. We propose Fed-OOD, which applies post-hoc OOD detection to proxy data, removing the distribution-learning stage and reducing the filtering overhead by reusing each client's own outputs. Across model initialization regimes and extreme data and model heterogeneity, Fed-OOD achieves the highest performance in 14 of 20 settings compared to baseline methods, while on-device profiling on an NVIDIA Jetson AGX Orin shows Fed-OOD filtering consumes substantially fewer computational resources than density-ratio estimators. Overall, our results demonstrate that Fed-OOD is a lightweight framework suitable for edge platforms and maintains competitive distillation performance across heterogeneous edge environments.",
-      "published": "2026-12-22T18:26:51Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37660v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37660v1",
+      "abstract": "Intracranial EEG (iEEG) provides high-resolution measurements of human brain activity, but building models that transfer across subjects and tasks is complicated by irregular electrode placement and by downstream tasks that rely on within-channel temporal dynamics and cross-channel population activity to different degrees. Existing iEEG foundation models typically preserve channel-level structure during pretraining while leaving cross-channel aggregation to downstream adaptation, where labeled data are limited. We introduce a factorized spatiotemporal masked autoencoder for iEEG foundation modeling that preserves channel-level tokens while learning two complementary summary representations: temporal summary tokens that aggregate information within each channel and spatial summary tokens that aggregate information across channels. During pretraining, an information bottleneck enforces reconstruction through these summary tokens, explicitly encouraging them to capture temporal and population-level structure. For downstream decoding, we use the learned summary representations across a range of iEEG tasks. Our results show that explicitly training the summary representations during pretraining improves downstream transfer across tasks with different spatial requirements. Also, we show that these representations capture task-relevant information and selectively aggregate signals from channels and time patches that contribute to downstream decoding. Finally, across diverse iEEG datasets spanning a wide range of decoding tasks, our model outperforms prior iEEG foundation models.",
+      "published": "2026-12-23T18:34:36Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39699v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39699v1",
       "categories": [
         "cs.LG",
         "cs.AI",
-        "cs.DC"
+        "q-bio.NC"
       ]
     },
     {
-      "title": "About Them, Without Them: Understanding Third-Party Privacy in LLM-Based Conversational Agents",
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
       "authors": [
-        "Dimitri Staufer",
-        "Meira Gilbert",
-        "Mareike Lisker",
-        "Hadi Asghari",
-        "Bettina Berendt",
-        "Kirsten Morehouse"
+        "Leszek Sliwko"
       ],
-      "abstract": "Interactions with conversational agents (CAs) built on large language models often reference people who did not submit the request and may not know the interaction took place. We call these people conversational third parties (CTPs). To enable the systematic study of how and why CTPs are referenced in messages to CAs, we introduce DRIP, a taxonomy that categorises CTP-related messages along four dimensions: Domain (the social context of the request, e.g., legal or financial), Referent (the kind of CTP discussed, e.g., named other), Identifiability (how readily the CTP can be identified, e.g., directly identifiable), and Purpose (what the CA is asked to do, e.g., edit or transform material). We develop a pipeline that screens messages for CTPs and annotates them along these dimensions. Applied to WildChat-4.8M, the pipeline classified 65% of screened messages (200,829 of 308,962) as involving CTPs and found more than 370,000 directly identifiable CTP referent annotations. DRIP subcategories co-varied: how and why CTPs are discussed often depends on the referent type (e.g., fictional character vs. named other). This co-variation points to cross-sections of DRIP that may pose a greater risk of privacy violations and other harms. To illustrate, we examine real WildChat messages from these cross-sections and show how targeted harm assessments could be conducted. Ultimately, we argue that evaluating and governing CAs requires looking beyond the user to the people who are discussed but absent, and that risk is concentrated in particular kinds of CTP references rather than spread evenly across them. DRIP offers a shared vocabulary for identifying those cases and directing safeguards toward them.",
-      "published": "2026-12-22T18:20:12Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37647v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37647v1",
+      "abstract": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code. A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review.",
+      "published": "2026-12-23T18:30:34Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39690v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39690v1",
       "categories": [
-        "cs.CY",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Seeing Behind the Frames: Amortized Scene Completion from Sparse Posed Views with Depth-Distilled, Geometry-Prior Attention",
+      "authors": [
+        "Sanjeev Manivannan",
+        "Vinay Chennamolla",
+        "Sharanya Gupta Shathavelli",
+        "Ashish Reddy Tummuri"
+      ],
+      "abstract": "A few photos of a room show only part of it, yet people readily guess what lies behind the sofa. Recent 3D foundation models rebuild the visible part of a scene well, but their training never asks about the rest. We study amortized completion: from k posed RGB frames, answer whether any 3D point is surface, including points no frame saw. We start with a small encoder that combines views using only their camera poses. Trained to predict unseen views, it locates objects better than raw features with poses when views are few, but its errors stay large, because a pose does not say how far away things are. This motivates our main model, which distils depth from a frozen LiDAR autoencoder, turns each patch into an uncertain 3D point, and lets patches of different views attend to each other when they may be the same place. We train it with questions that can be inferred from the given frames, and a teacher that sees the answers. On held-out ARKitScenes rooms, this training pipeline lifts the VGGT, CUT3R and Point3R architectures from 0.17-0.23 to 0.56 F1 on unseen surface, in every room. Inside the pipeline, our attention recovers more hidden surface than the VGGT and CUT3R mixers, at a cost linear in k.",
+      "published": "2026-12-23T18:15:34Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39658v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39658v1",
+      "categories": [
+        "cs.CV",
         "cs.AI",
+        "cs.IT",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Expert Learning and Aggregation for ECG Classification: Accurate Without Pre-training",
+      "authors": [
+        "Ya Zhou",
+        "Mengyu Duan",
+        "Xiangjie Li",
+        "Zhaohong Sun",
+        "Huaibing Cheng",
+        "Jing Yuan"
+      ],
+      "abstract": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and aggregation for ECG classification without relying on large-scale pretraining. In the first stage, we develop tailored training strategies for xresnet1d-based ECG models to obtain strong ECG-specific experts. In the second stage, we develop an expert aggregation network that integrates multiple experts using dense and sparse aggregation strategies. Extensive experiments on the PTB-XL and EchoNext benchmarks, comprising 21,799 and 82,543 ECG recordings, respectively, demonstrate the effectiveness of ELA-ECG. The dense variant, with 9.6 million active parameters, achieves state-of-the-art performance among 14 recent methods on six of the seven evaluated multi-label classification tasks, while the sparse variant ranks among the top three methods with approximately 1 million active parameters. These results demonstrate the potential of expert learning and aggregation as an alternative to large-scale pretraining for effective ECG classification.",
+      "published": "2026-12-23T18:00:47Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39629v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39629v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "stat.AP"
+      ]
+    },
+    {
+      "title": "SIEVE: Schema-Adaptive Moral Evidence Selection for Large Language Models",
+      "authors": [
+        "San Kim",
+        "Jihyun Lee",
+        "Yejin Jeon",
+        "Xiaoyuan Yi",
+        "Xing Xie"
+      ],
+      "abstract": "Moral judgments of large language models (LLMs) depend on which moral considerations are applied to a scenario, yet prompting methods leave this choice implicit and unlearned. We propose SIEVE (Schema-Informed Evidence Valuation and Exposure), which is a framework for scenario-adaptive selection of moral evidence. Grounded in Neo-Kohlbergian theory, SIEVE generates arguments from three complementary moral schemas, and a learned gate allocates how much of each argument a frozen target LLM observes. The gate is warm-started on a small set of LLM-labeled scenarios and then optimized with outcome rewards from human community judgments. Across three moral reasoning benchmarks and two target LLMs, SIEVE achieves the best average performance, outperforming prompting and reinforcement learning baselines. Human evaluation shows that the gate's schema selections become increasingly aligned with human judgments of schema appropriateness over training. Ablations further show that the gains stem from the direction of allocation: which moral lens is emphasized for each scenario matters more than the amount of evidence the target sees.",
+      "published": "2026-12-23T17:45:10Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39601v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39601v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Recovering identifiable principal eigenvectors: sparsity, regularized autoencoders, and independent principal component analysis (part I: linear perspective)",
+      "authors": [
+        "Fahdi Kanavati",
+        "Lucy Katsnith"
+      ],
+      "abstract": "Principal component analysis (PCA) is intrinsically connected to linear autoencoders. This connection does not disappear when autoencoders are regularized. In this manuscript, we present a view for understanding regularized autoencoders, including sparse autoencoders, through PCA. This begins with understanding when linear PCA fails to be identifiable. Linear PCA recovers orthonormal principal eigenvectors of the covariance matrix by successively maximizing projected variance, resulting in uncorrelated components. However, when two or more components have equal (or nearly equal) variances, their corresponding eigenvectors are theoretically (and practically) unidentifiable. This identifiability failure stems from linear PCA maximizing statistical independence only up to second order. Dropping this second-order restriction, to seek orthonormal principal eigenvectors that maximize statistical independence, improves identifiability and yields a hybrid of linear PCA and independent component analysis (ICA), which we call independent PCA. Independent PCA explains the underlying mechanism of a class of regularized autoencoders, including sparse autoencoders. Following detailed, illustrated preliminaries on identifiability, PCA, ICA, and autoencoders, we show how and when tied and untied regularized autoencoders perform independent PCA: characterizing their solutions under Gaussian, sub-Gaussian, and super-Gaussian (sparse) source priors, determining identifiability conditions, showing what occurs with misspecified priors, and, from stationary-point analyses, deriving analytical upper bounds on regularization strength, which help determine suitable values to avoid dead features. Experiments confirm the proposed view. Independent PCA reframes regularized autoencoders, including sparse autoencoders, around a fundamental, structure-revealing concept: eigenvectors.",
+      "published": "2026-12-23T17:41:36Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39595v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39595v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping",
+      "authors": [
+        "Amit Kumar Singh Yadav",
+        "Kratika Bhagtani",
+        "Robert Xu"
+      ],
+      "abstract": "In Transformer- and Conformer-based speech recognition models, each encoder block processes the output of the preceding block. When a speaker is far from the microphone, or speaking in a noisy environment, subtle acoustic features are important for recognizing the speech. We show that these frame-level acoustic features are, on average, harder to predict from the last encoder block than from the first. To address this, we propose Deep Cross-Layer Attention (DCA) to give later blocks access to speech features from earlier blocks. We also introduce Looping to repeat the last few encoder blocks when the model is uncertain about its predictions. We apply our method to eight open-weight speech recognition models: Whisper-v3-Turbo, Distil-Whisper-3.5, Parakeet-TDT-0.6B, Qwen3-ASR-0.6B, Cohere-Transcribe-2.0, Musci-Qwen-2B, TheStageAI's Whisper-Turbo and Oruk-Fourier-2B. We evaluate these models on ten public test sets from the Hugging Face OpenASR benchmark. On the seven standard test sets, our selected configurations reduce the average word error rate (WER) by 0.14 to 2.66 percentage points for six of the eight models. On far-field speech from Treble10 with added background noise at a signal-to-noise ratio of 5 dB, WER decreases for all eight models, with an average reduction of 2.72 percentage points.",
+      "published": "2026-12-23T17:37:18Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39586v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39586v1",
+      "categories": [
+        "eess.AS",
+        "cs.AI",
+        "cs.CL",
+        "cs.LG",
+        "cs.SD"
+      ]
+    },
+    {
+      "title": "OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction",
+      "authors": [
+        "Zuchuan Li",
+        "Kaishan Song",
+        "Changyou Chen",
+        "Yibin Huang",
+        "Weiyi Tang",
+        "Weilei Wang"
+      ],
+      "abstract": "Learning from sparse labeled data remains a central challenge in machine learning. While large-scale pretraining has driven major advances in domains such as computer vision and natural language processing, its potential for scientific data remains largely unexplored. We introduce Ocean Masked Autoencoders (OcMAE), a self-supervised framework that learns representations from large-scale satellite observations spanning 2003-2023 to improve downstream prediction tasks in ocean biogeochemistry. OcMAE incorporates two key components. First, it discretizes continuous satellite observations into bins, facilitating representation learning while naturally accommodating missing values. Second, it leverages large-scale satellite observations for self-supervised pretraining, enabling the model to learn informative representations of underlying biogeochemical processes. We establish a connection between masked reconstruction and the tracer transport equation, providing a physical interpretation of the learned representations and their relevance to ocean biogeochemical processes. We evaluate OcMAE on nine downstream tasks spanning different levels of data availability and complexity. OcMAE outperforms strong baselines, including random forests (RF), extreme gradient boosting (XGB), and tabular prior-data fitted networks (TabPFN), on three tasks. However, RF and XGB remain competitive and achieve better performance on certain downstream tasks, such as net primary production (NPP). These results demonstrate that large-scale self-supervised pretraining on satellite observations can improve predictive performance on selected ocean biogeochemistry tasks. We hope this work provides a useful baseline and stimulates further research into improving global ocean biogeochemical predictions through transferable representations learned from abundant unlabeled scientific data.",
+      "published": "2026-12-23T17:19:08Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39547v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39547v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "physics.ao-ph"
+      ]
+    },
+    {
+      "title": "From Observed Trade-Offs to Learned Behavior in Autonomous Driving",
+      "authors": [
+        "Mohammad Elayan",
+        "Yongju Kim",
+        "Soyoung Ahn",
+        "Wissam Kontar"
+      ],
+      "abstract": "Autonomous vehicles (AVs) in mixed traffic face a fundamental tension: risk, flow, and smoothness compete at every timestep, and the right balance depends on context. Most control approaches collapse this tension into a single scalar objective shaped by engineering judgment. This paper takes a different path. We extract behavioral trade-offs from naturalistic AV trajectory data, formalize them as an empirical Pareto surface, and let a reinforcement learning agent discover how to navigate them. Six metrics spanning three behavioral alignment dimensions are reformulated for real-time computation from kinematic observables alone. A reinforcement learning agent then learns to modulate car-following behavior within a behaviorally heterogeneous AV population, guided not by prescribed targets but by what real vehicles have demonstrated is achievable. The resulting policy improved all three dimensions and reduced both individual and co-occurring violations. When deployed without retraining on five unseen scenarios spanning the Highway Capacity Manual facility hierarchy, it adapted its strategy to each context, producing behaviors that were neither programmed nor encountered during training but emerged from a reward signal grounded in observed driving.",
+      "published": "2026-12-23T17:15:37Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39539v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39539v1",
+      "categories": [
+        "cs.ET",
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Provably Unforgettable RL: Formal Guarantees for Mitigating Catastrophic Forgetting in Continual Reinforcement Learning",
+      "authors": [
+        "Maksim Anisimov",
+        "Matthew Wicker",
+        "Francesco Belardinelli"
+      ],
+      "abstract": "In continual reinforcement learning (CRL), it is often important to reduce the risk of losing the agent's previously acquired skills, commonly known as catastrophic forgetting. Most existing methods attempt to solve this problem with heuristics based on regularisation, replay or policy architecture. Instead, we propose a method which provides formal guarantees for catastrophic forgetting mitigation when training one shared policy without access to old-task data. We introduce Provably Unforgettable Reinforcement Learning (PURL), the first, to our knowledge, CRL approach that certifies the retained performance of RL policies while adapting to new tasks. Our method bridges together policy certification, model uncertainty and locally invariant domain framework. When compared to state-of-the-art methods, PURL achieves a competitive final average performance while exhibiting the lowest average forgetting, in addition to having a formal upper bound on how much the agent can forget.",
+      "published": "2026-12-23T17:12:33Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39528v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39528v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor",
+      "authors": [
+        "Yifei Xu",
+        "Rakshanda Agarwal",
+        "Leonardo de Oliveira Nunes",
+        "Emre Kıcıman",
+        "Ranveer Chandra",
+        "Tusher Chakraborty"
+      ],
+      "abstract": "Verifiers are essential for scaling autonomous agents through reinforcement learning, test-time scaling, data synthesis, and evaluation, yet manually authoring them across open-ended environments does not scale. Generating verifiers without ground truth poses two coupled challenges: grounding proposed verifiers for soundness and expanding coverage to catch hidden failure modes. We formulate verifier grounding as a compute-investment problem and show theoretically that probability calibration and resolution, rather than standalone decision accuracy, govern expected investment return. This motivates deploying a single-pass System 1 (S1) decision model not as a substitute for a System 2 (S2) reasoning model, but as a calibrated compute investor governing S2 grounding. We instantiate this paradigm in S1bylSense, where S1 invests S2 sandbox exploration and verifier revision in uncertain proposals while withholding compute on already sound verifiers. Coupled with iterative adversarial probing to expose new failure modes, S1bylSense performs recursive verifier improvement to build reusable grounded verifier suites without oracle trajectories. Across all six enterprise domains of AutomationBench, S1bylSense outperforms ground-truth-free baselines in discriminativeness and guidance quality and delivers top-tier judgment accuracy on a favorable quality-cost Pareto frontier, with ablations demonstrating the distinct contributions of S1 compute investment and adversarial probing.",
+      "published": "2026-12-23T17:00:55Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39510v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39510v1",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "authors": [
+        "Fidian Team",
+        "Ahmad Beirami",
+        "Mert Cemri",
+        "Hubert Chen",
+        "I-Ju Lin",
+        "Ali Parandeh",
+        "Reza Pourabolghasem",
+        "Mike Watts"
+      ],
+      "abstract": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and optimization fail under different verifier errors. In static evaluation, leaderboard order depends not on average error rates, but on how each model's Recall-to-Precision ratio varies across models: high-Precision benchmarks can still reverse rankings, while noisy ones can preserve order. Across the 20 benchmarks, these model-correlated errors produce 39 statistically significant pairwise reversals (25 on Harvey LAB alone, inverting its leaderboard), mask 37 of 43 significant model differences on SWE-bench Pro to create false saturation, and remove the two highest-accuracy models from the reported cost-performance Pareto frontier. In optimization, by contrast, false positives distort test-time scaling: under Best-of-n selection on DeepSWE 1.1, scaling from 1 to 32 attempts raises DeepSeek V4.1 Flash's official pass rate from 68% to 97% while true Oracle accuracy rises only from 12% to 15%, creating a Goodhart mirage. Finally, targeted manual test patching on Terminal-Bench 4.1 and DeepSWE 1.1 reduces net errors on fresh rollouts, but still leaves half to two-thirds of official grading errors unresolved and introduces new regressions, showing static test repair alone cannot close the verification gap.",
+      "published": "2026-12-23T17:00:09Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39507v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39507v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "stat.ME"
+      ]
+    },
+    {
+      "title": "Co-Evolving Large Language Model with Vehicle Routing Solver: An LLM-Evolved Hybrid Genetic Search",
+      "authors": [
+        "Zihao Guo",
+        "Yiding Shi",
+        "Xia Jiang",
+        "Yaoxin Wu",
+        "Jie Gao",
+        "Andrea Araldo",
+        "Awais Hussain Sani",
+        "Nassima Ould-Ouali",
+        "Mounîm El-Yacoubi"
+      ],
+      "abstract": "Vehicle Routing Problems (VRPs) are a fundamental class of combinatorial optimization problems aimed to find high-quality routes for vehicles under operational constraints. Despite decades of study in operations research, VRPs remain computationally challenging due to their NP-hardness, with additional difficulty introduced by the diverse constraint structures that arise across different variants. Hybrid Genetic Search (HGS) has emerged as a state-of-the-art metaheuristic framework for many VRP variants. However, its performance still depends heavily on manually designed search operators and empirical parameter tuning, limiting its ability to adapt automatically to complex and diverse problem settings. To address the limitation, we propose EvoHGS, a large language model (LLM)-guided evolutionary framework that automatically improves HGS across the VRP family. EvoHGS integrates LLM-based heuristic generation with evolutionary search, allowing candidate HGS operators to be generated, evaluated, selected, and refined through an iterative optimization process. To further align generation with downstream search performance, EvoHGS uses feedback collected during evolution to finetune the LLM via reinforcement learning. This enables the model to progressively produce operators that are better adapted to the search dynamics of HGS across VRP variants. Experiments on multiple VRP variants show that EvoHGS consistently outperforms the original HGS baseline at the scale used for evolution, remains competitive when the evolved operators are applied to larger instances, and demonstrates promising zero-shot generalization to unseen VRP variants.",
+      "published": "2026-12-23T16:07:53Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39417v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39417v1",
+      "categories": [
+        "cs.NE",
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "With Secret Steps, Thou Walkest: Privacy-Aware Continual Gait Recognition with Task-Specific Modulation and Wavelet Replay",
+      "authors": [
+        "Mattia Tamiazzo",
+        "Tommaso Danieli",
+        "Simone Milani"
+      ],
+      "abstract": "Continual learning allows biometric identification systems to enroll new subjects without full retraining, but sequential fine-tuning causes catastrophic forgetting. Moreover, the shared parameters that retain old knowledge also expose information about the training samples to membership inference attacks (MIA). Code Division Modulation Layers (CDML) conceal task embeddings behind secret pseudo-random sequences reducing MIA success, but the limits introduced by a shared backbone decrease accuracy unless replay is used. This paper proposes a task-specific adapt-and-modulate strategy for continual gait identification: after the first task the backbone is frozen, each task trains only a Low-Rank Adaptation (LoRA) adapter pair, and a CDML layer modulates the embedding with a per-task secret; Wavelet Generative Replay (WGR) can further replace stored samples with synthetic ones. We evaluate the proposed configurations against replay, regularization, and MIA-defense baselines on three IMU gait datasets (whuGAIT, UCI-HAR, WISDM) with a convolutional and a selective state-space backbone (FB-Mamba), under six inference attacks. With the correct task configuration, adding adapters to CDML improves final mean identification accuracy by 20.5 to 51.5 percentage points across the six dataset--backbone combinations. Moreover, under four different adversarial scenarios with increasing levels of access, membership inference performance remains close to chance when the attacker lacks the task-specific components or possesses those of another task. In contrast, conventional CL adapters and replay-based strategies mitigate forgetting but, without CDML, exhibit greater information leakage.",
+      "published": "2026-12-23T15:38:14Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39364v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39364v1",
+      "categories": [
         "cs.CR",
-        "cs.HC"
-      ]
-    },
-    {
-      "title": "RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping",
-      "authors": [
-        "Bo Yan",
-        "Qianhong Zhao",
-        "Peng Wang",
-        "Chen Chen",
-        "Huiyuan Chen",
-        "Song Wang"
-      ],
-      "abstract": "World-model planners choose a robot's actions by refining candidate action sequences over a fixed number of search rounds, and each round evaluates every candidate with the world model. However, additional rounds can keep lowering the predicted goal cost while the executed plan gets worse. Choosing the number of rounds for a new task is difficult, because tuning it requires success labels or scene resets, and stopping rules that monitor the predicted cost keep searching as long as that cost falls. Through theoretical analysis and controlled error injections, we show that prediction errors that persist across rounds repeatedly favor plans whose cost is underestimated, turning small predicted improvements into execution losses. Building on this analysis, we introduce Resolution-Aware Planning (RAP), which stops search once a round's predicted gain falls below an estimated cost resolution, the predicted-gain level at which the expected improvement in actual goal cost becomes zero. RAP estimates this resolution by scaling the typical cost prediction error of executed plans with a coefficient calibrated on other image-encoder families, and therefore requires no target-task success labels or scene resets. A complementary progress check limits the search when execution realizes little of the predicted progress. Experiments span four world models and two planners on manipulation tasks and recorded real-world navigation queries. Across 12 closed-loop budget tests, RAP uses 29% fewer world-model evaluations per decision on average, with success rates comparable to the default. On Meta-World Reach, RAP improves success by 15.5 percentage points while using 43% of the default model evaluations.",
-      "published": "2026-12-22T18:09:15Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37619v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37619v1",
-      "categories": [
-        "cs.RO",
         "cs.AI",
-        "cs.CV",
         "cs.LG"
       ]
     },
     {
-      "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
+      "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
       "authors": [
-        "Hung-Chun Lin",
-        "Ching-Lun Tai",
-        "Cheng-Yeh Chen",
-        "Yuan-Hsiang Lu",
-        "Raghupathy Sivakumar"
+        "Aravind S",
+        "Harsh Kasyap"
       ],
-      "abstract": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the receiver may need only part of the message during decoding. KV handoff therefore poses two receiver-side resource decisions: where to spend recomputation and which transferred entries to keep in memory. We present AttuneKV, the first KV handoff method to study how to efficiently bring both receiver time to first token (TTFT) and memory below dense prefill. AttuneKV forwards only the first receiver-side token after the message, before any recomputation. Its layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. At 12,288 incoming tokens, AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend. It also reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs. 1.50 GiB of message KV), and it avoids the persistent anchor pool of KVCOMM, which occupies about 24 GiB. On a long-message workload of about 10K input tokens, it reaches 76.95% accuracy against 77.10% for dense prefill, and across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 pp.",
-      "published": "2026-12-22T18:01:23Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37607v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37607v1",
+      "abstract": "Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker's text, not the agent's. On realistic payloads from two seeds, the instruction's key tokens are absent from 29 of 30 translations, compared to 0 of 30 without the note, and from all 96 English and Hindi translations of 16 new seeds frozen before evaluation. It also works on summarization and redaction, and in replays of payloads with explicit tags across six model families, agents still follow the instructions. We measure this pipeline, from the published description to the agent's actions, with BabelTox, a benchmark spanning six languages, their romanized and code-mixed forms, and 26 agent models. The class of a defense, not the language, determines its catch rate in four of our five seeds, and code-mixing has no consistent effect, so a multilingual defense rests on its normalizer. Of three mitigations (also checking the original, serving the checked text, or a translation engine that ignores instructions), checking both texts recovers most lost detections, not all. We release the corpus, harness, and procedure.",
+      "published": "2026-12-23T15:31:48Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39352v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39352v1",
       "categories": [
+        "cs.CR",
         "cs.AI",
-        "cs.CL",
-        "cs.LG"
+        "cs.CL"
       ]
     },
     {
-      "title": "Learning from Partially Corrected Labels: A Framework for Human-in-the-Loop Data Curation with Statistical Guarantees",
+      "title": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
       "authors": [
-        "Ren Yin",
-        "Katsuhiko Ishiguro",
-        "Masaharu Hirose",
-        "Keita Higuchi"
+        "YongShun Wang",
+        "Yong Ma"
       ],
-      "abstract": "Large language models rely heavily on high-quality data, making annotation and curation central to their development. As models become more capable, curation is increasingly shifting from labeling from scratch toward reviewing, correcting, or rejecting existing outputs. These workflows naturally produce before/after correction records, a structure largely overlooked in conventional learning from noisy labels. We formalize this setting as \\emph{Learning from Partially Corrected Labels} (PCL), where every instance has a potentially noisy label and a subset additionally reveals its correction. We show that this additional observation fundamentally changes identifiability under instance-dependent label noise: while the noise process is generally non-identifiable from noisy labels alone, partial correction pairs make the underlying correction process identifiable under mild audit conditions. Building on this result, we develop a learning framework with finite-sample guarantees, yielding an $O(1/\\sqrt{n_e})$-type correction estimation rate under an additional estimation-rate condition. We evaluate PCL across image and text settings, including human-noise benchmarks and historical curation data, and further translate the approach into a real annotation pipeline through a prospective user study. Our results show that correction histories provide reusable supervision for improving downstream learning and data curation, suggesting a promising direction for future human-AI annotation systems.",
-      "published": "2026-12-22T18:00:21Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37605v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37605v1",
-      "categories": [
-        "cs.AI",
-        "cs.HC"
-      ]
-    },
-    {
-      "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
-      "authors": [
-        "Shengda Fan",
-        "Zihao Tang",
-        "Shengze Huang",
-        "Murong Ma",
-        "Haizhen Huang",
-        "Weiwei Deng",
-        "Yeyun Gong",
-        "Jian Jiao",
-        "Yankai Lin"
-      ],
-      "abstract": "Training long-horizon large language model (LLM) agents with outcome-based reinforcement learning poses a credit-assignment challenge. GRPO assigns the same trajectory-level advantage to all actions, despite their different contributions to task success. Through a policy-gradient analysis, we identify two sources of mismatch between this trajectory-level advantage and the ideal action-specific credit: value shifts inherited from preceding history and stochasticity in subsequent interactions. Empirical analysis further reveals that sharp value changes are concentrated at a small fraction of actions. Motivated by these observations, we propose FocalRL, which tackles long-horizon credit assignment through local action repair. Specifically, an LLM-based locator first identifies consequential errors in failed trajectories and generates rubrics specifying the desired corrections. Then, we restore the interaction state before each identified error and sample bounded local continuations, which are evaluated against the repair rubrics. We combine these rubric-scored local groups with outcome-scored full-trajectory groups for policy optimization, providing targeted supervision that mitigates history value offsets and reduces the influence of downstream stochasticity. Experimental results show that FocalRL outperforms GRPO and most related methods under same rollout budget on representative agentic search and coding benchmarks, including BrowseComp, GAIA, and SWE-bench Verified. Notably, our deep research agent built on Qwen3.5-9B achieves 57.9% accuracy on BrowseComp, setting a new state-of-the-art among sub-10B models. Our code is available at https://github.com/microsoft/FocalRL.",
-      "published": "2026-12-22T17:42:52Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37570v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37570v1",
+      "abstract": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read latency fully exposed on the decode critical path. While continued pre-training systems hide SSD latency via a 1.5-layer post-attention (2-M) lookahead window and an 18 B/tok/layer single shared key head, we find that distilling such cross-head-collapsed keys onto a 100% frozen dense GQA backbone triggers a severe Minority Spike-Head Starvation Paradox: achieving 82.44% mean diffuse attention-mass recall while collapsing RULER-32K multi-needle retrieval to 46.0%. We propose FlashAdapter-KV, which flips the compression axis to head-preserving cross-M-layer group-shared INT4 anchor latent keys, paired with zero-initialized Pre-RoPE signed w=4 soft-probe pooling, Complex Reduced-Rank Regression warm-started single-layer-graph Mass-KL distillation (50M tokens, zero backbone weight updates), and a GIL-free 4 KiB-aligned io_uring + O_DIRECT asynchronous SSD engine. On frozen Qwen3-8B, FlashAdapter-KV matches the exact 18.0 B (M=4) and 34.0 B/tok/layer (M=2) resident index budgets while restoring 32K MK3 to 90.0% and 92.0%, leading all sparse baselines on RULER-128K (68.77%) and 32K Long-CoT AIME 2024/2025 (75.00% mean, suppressing 32K infinite-loop derailment), and scaling physical NVMe decoding to 81.38 tok/s at 128K B=32 (4.58x over SparDA-dagger) past the HBM OOM wall.",
+      "published": "2026-12-23T15:26:31Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39343v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39343v1",
       "categories": [
         "cs.LG",
         "cs.AI"
       ]
     },
     {
-      "title": "Value Anchored Reinforcement Learning in Many-Agent Systems",
+      "title": "Contrastive Learning via Geometric Variational Analysis of Score Landscapes",
       "authors": [
-        "Bikramjit Banerjee",
-        "Madan K. C"
+        "Weikun Zhou",
+        "Haiqing Fu",
+        "Yu Zang",
+        "Lin Xie",
+        "Jinliang Lin",
+        "Jinyu Zhang",
+        "Sheng Ao",
+        "Weiquan Liu",
+        "Zhiming Luo",
+        "Cheng Wang"
       ],
-      "abstract": "Mean-field RL and its variants have served as a foundation for scalable learning in many-agent systems. We note this approach has built-in assumptions of homogeneity (in the agents' knowledge of the joint action space) and that agents are able to observe the mean-field distribution. We propose a radically different approach--Value Anchored Master Equation-based modeling of joint actions (VAME)--that relaxes these assumptions. Instead of observing/estimating other agents' actions or the mean-fields directly, VAME agents estimate and track a latent representation of joint actions via particle filtering. To correct this estimation, VAME leverages the correlation between actions and rewards; agents observe the aggregate moments (mean and variance) of the MAS' rewards instead of joint actions, which does not require an assumption of homogeneity. We define a VAME-relevant solution concept--the moment matched Nash equilibrium (MMNE)--and prove its existence. We further prove that when restricted to mean-field games or decentralized mean-field games, MMNE coincides with the existing corresponding target concepts, viz., the classical mean-field Nash equilibrium (MFNE) and decentralized mean-field equilibrium (DMFE) respectively, under appropriate calibration assumptions. Experimental studies show VAME converging to similar-valued policies in self-play as the best-performing MFRL baseline methods. When the best learned policies are tested against other MFRL agents, we find statistically significant win-rate advantage for VAME in some cases but not others.",
-      "published": "2026-12-22T17:32:50Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37546v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37546v1",
-      "categories": [
-        "cs.MA",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "A Goal-Driven Agentic AI Framework for Autonomous Partial Wave Analysis",
-      "authors": [
-        "Benhou Xiang",
-        "Shuangshi Fang",
-        "Beijiang Liu"
-      ],
-      "abstract": "Partial wave analysis (PWA) is an essential tool in the study of hadron spectroscopy, enabling determinations of the quantum numbers, masses, widths, and couplings of hadron states by fitting coherent amplitude models to data. With increasing data statistics and model complexity, PWA becomes time-consuming and computationally demanding, posing a major challenge for conventional expert-driven analyses. We present \\texttt{Auto-PWA}, a goal-driven agentic AI framework in which a large language model (LLM) autonomously performs PWA through an iterative loop of model selection, fitting, and physics validation. A deterministic gate enforces the symmetries and conservation laws for each proposed model and supplies guidance from a knowledge base, while a persistent memory maintains the analysis status across successive rounds. In three blind truth level channels of increasing complexity, \\texttt{Auto-PWA} reconstructs the correct partial wave models from an empty configuration without human intervention. A controlled comparison shows that both the knowledge base guidance and the memory contribute to reliable autonomous model selection. \\texttt{Auto-PWA} thus bridges the capability gap between a general-purpose LLM and the specialised task of PWA, providing an approach to accelerating data analyses.",
-      "published": "2026-12-22T17:20:34Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37520v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37520v1",
-      "categories": [
-        "cs.AI",
-        "hep-ex"
-      ]
-    },
-    {
-      "title": "Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents",
-      "authors": [
-        "Fabio Giampaolo",
-        "Stefano Izzo",
-        "Sara Amitrano",
-        "Francesco Piccialli"
-      ],
-      "abstract": "How precisely can a language agent control a learned association once it has identified the relevant weights? In weight-space programming (WSP), language agents inspect and directly modify the parameters of neural networks to alter their behavior. While identifying which weights to change is central to this process, less is known about how agents determine the strength of an intervention. Machine unlearning offers a natural setting for studying this question, since removing the influence of some training examples may require preserving an association supported by others. By varying the removal request for the same network, we can examine how agents adapt their edits to the evidence that remains for the association, using retraining on the retained data as a behavioral reference. We trained six small MNIST classifiers to associate a visual pattern on handwritten threes with the label eight and asked four open-weight language models to remove the influence of either all or half of the mislabeled examples. Although all four agents independently identified the connections carrying the signal from the pattern, their edits brought predictions on marked threes closer to retraining in 46 of 47 cases for full removal but only 14 of 47 for partial removal in the initial study. Reconstructing the intermediate networks revealed that agents sometimes discarded better interventions as validation accuracy improved. In a separate experiment, calibrating the strength of the intervention using the retained training labels improved agreement with the matched retrained classifiers in all six networks, yet reproduced little of the difference in predictions between retained and excluded examples. Our findings suggest that locating the weights underlying a learned association and controlling how strongly it is expressed pose distinct challenges for language agents operating in weight space.",
-      "published": "2026-12-22T17:14:07Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37502v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37502v1",
-      "categories": [
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment",
-      "authors": [
-        "Akshat Naik",
-        "Thierry Blankenstein",
-        "Aditya Sinha",
-        "Rich Barton-Cooper",
-        "Marius Hobbhahn"
-      ],
-      "abstract": "As LLM agents work longer with less supervision, oversight increasingly depends on monitors to detect scheming. Prior work typically employs scheming monitors that run asynchronously after the trajectory has completed, at which point harm may be irreversible. We build online black-box, action-only monitors that assess trajectories as they unfold. For this purpose, we construct a pipeline to augment datasets with per-step labels, and introduce timely metrics that credit a flag only while the harm can still be averted. Additionally, an online monitor must be accurate, cheap, and fast: prompted frontier monitors detect well but are costly and slow, while smaller prompted models are cheap but miss critical information. We train open-weight monitors, several of which are Pareto-optimal on both cost-performance and latency-performance curves. Under our approximate evaluation method, our trained Qwen3.8-27B outperforms GPT-5.6 Sol at $14\\times$ lower cost and half the latency, as well as Gemini 3.7 Flash and Claude Opus 4.8 at $2.7\\times$ and $28\\times$ lower cost and slightly lower latency. Only Gemini 3.1 Pro is marginally stronger, at $10\\times$ the cost and $2.6\\times$ the latency. We further analyze the relationship between the composition of the training mixture and OOD transfer, and find that many residual failures come from monitors misweighing evidence they have seen, rather than missing it. Together, our per-step labels, metrics, and trained monitors offer a practical recipe for low-cost, low-latency oversight of agents as they act.",
-      "published": "2026-12-22T17:08:47Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37493v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37493v1",
-      "categories": [
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "Visibility Patterns as a Source of Identifiability in Causal Representation Learning",
-      "authors": [
-        "Shang Gao",
-        "Bernhard Sick"
-      ],
-      "abstract": "Partial observability can make a system's current state harder to estimate. Yet the pattern of partial observations can help identify the causal factors that make up that state. We show that changing which factors are measured together can make them individually identifiable even when each factor is measured just as often as before. We study a class of nonlinear systems in which each channel measures a known subset of factors. The channels sometimes cover the full state, and the noise terms are independent Gaussians given their scales. We characterize exactly which changes of coordinates preserve the distribution of two consecutive records. After normalization, factors can rotate freely within a group precisely when the same channels measure them and their noise variances agree at each step. Our method groups coordinates using paired observations, then uses one-step prediction errors to choose axes within each group. In Crossing-R, we use an instance mask to erase the cyclist from an image and train the decoder to reconstruct the result with the cyclist's coordinates masked. This concentrates speed information in the cyclist's group. We test speed edits separately in numerical simulations with linear dynamics. With either speed shocks or a speed-only sensor, axis selection reduces the median unintended change in other factors at the instant of the edit by about 85\\%. Across five Voronoi systems, changing which factors two images share at a fixed measurement budget raises median single-coordinate $R^2$ from 0.868 to 0.984, with little change in full-code $R^2$.",
-      "published": "2026-12-22T16:51:00Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37461v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37461v1",
+      "abstract": "We study contrastive learning in tasks where predictions are selected from a learned score landscape and correctness is defined by task-specific tolerances. We develop a geometric bridge from these tolerances to parameter-space learning directions, providing a task-derived reference for evaluating comparison-based updates. Specifically, we quantify the extent of acceptable hypotheses that outrank all unacceptable alternatives, turning the model's realization of task tolerance into a regional objective. Applying Hadamard's first-variation formula, we derive the steepest direction for first-order regional expansion and connect it to the direction governing region formation. These directions allow the task utility of individual training comparisons and their aggregation by contrastive losses to be assessed within a common framework. Empirical analyses on real-world datasets support the theoretical predictions and link regional expansion to improved task performance. Together, these results establish a geometric bridge between contrastive learning updates and task-defined regions of correct prediction.",
+      "published": "2026-12-23T15:22:42Z",
+      "abstract_url": "http://arxiv.org/abs/2612.39334v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39334v1",
       "categories": [
         "cs.LG",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
-      "authors": [
-        "Antoine Honoré",
-        "Mohamed Rahmouni",
-        "Samuel Graepler",
-        "Ruggero G. Bettinardi",
-        "Ulysse Gimenez"
-      ],
-      "abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
-      "published": "2026-12-22T16:39:09Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37439v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37439v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Experience-Guided Behavior Adaptation for Large Language Models",
-      "authors": [
-        "Iknoor Singh",
-        "Harjot Singh",
-        "Abhishek Tripathi",
-        "Niresh Agarwal",
-        "Murat Sensoy"
-      ],
-      "abstract": "Large language models (LLMs) cannot accumulate experience across interactions without parameter updates. Retrieval-augmented generation and memory-based approaches attempt to leverage past interactions but typically rely on semantic similarity alone and ignore whether experiences actually improve performance. We introduce an uncertainty-aware guidance framework that distills compact guidance from past failures and selects it via a contextual bandit formulation. Each guidance item maintains a Beta posterior over effectiveness, and Thompson sampling balances exploration and exploitation, allowing the model to downweight unhelpful guidance over time. Across benchmarks, our method corrects up to 69.5% of prior errors and improves Haiku 4.5 accuracy by up to 26%. Notably, guidance distilled from a weaker open-weight model (Qwen3 4B) transfers effectively to a stronger proprietary model (Haiku 4.5), demonstrating experience exchange across models in the context space.",
-      "published": "2026-12-22T16:13:41Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37377v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37377v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Evolutionary-Potential-Aware Iterative Preference Learning for LLM-Based Automatic Heuristic Design",
-      "authors": [
-        "Jiawei Xu",
-        "Zhuo-Yong Huang",
-        "Feng-Feng Wei",
-        "Wei-Neng Chen"
-      ],
-      "abstract": "Automatic Heuristic Design (AHD) uses large language models (LLMs) to construct heuristics for complex optimization problems. Existing LLM adaptation methods largely learn from the immediate performance of generated heuristics, overlooking the longer-term evolutionary potential revealed by their descendants. Search trees naturally preserve parent--descendant relationships and the outcomes of subsequent exploration, providing preference supervision. We propose an evolutionary-potential-aware iterative preference learning framework for LLM-based AHD that converts this information into search-feedback signals. After each MCTS expansion, newly observed descendants update the Evolutionary Potential Score (EPS) of their ancestors; pairwise order reversals in local rankings then yield search-feedback preference pairs. These pairs encode future search value and complement adjacent on-policy preferences for the immediate quality of newly generated candidates. We use both signals to fine-tune a local LLM through direct preference optimization. The updated LLM subsequently guides MCTS exploration, closing the iterative search--learning loop. With shared operator weights and a quantized 7B model, MCTS-EPPL achieves the best LLM-based AHD result in eight of nine ACO task--scale settings and converges rapidly across all four tasks. Code is available at https://github.com/xu-0502/MCTS-EPPL.",
-      "published": "2026-12-22T15:48:24Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37335v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37335v1",
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Recursive Label-Driven Retrieval for Multi-Hop Question Answering",
-      "authors": [
-        "Sara Mazaheri",
-        "Ali Dadashzadeh",
-        "Arash Niroomand Alankesh",
-        "Renata Dividino"
-      ],
-      "abstract": "Multi-hop question answering requires retrieving and combining evidence that is distributed across multiple documents. Retrieval-augmented generation (RAG) can ground large language models (LLMs) in external evidence, but standard retrieval primarily ranks passages by semantic or lexical similarity to the original query. This can miss intermediate evidence whose relevance becomes apparent only after earlier retrieval steps. We propose REGLAR (Recursive Label-Driven Retrieval), a retrieval framework that progressively expands the retrieval space using entities extracted from the query and previously retrieved documents. Given a query, REGLAR first extracts query-relevant entities and retrieves documents whose labels match these entities. It then re-extracts entities from the retrieved evidence and uses the expanded entity set to guide subsequent retrieval rounds. We evaluate fixed recursion depths and a convergent variant that continues until no new labels are identified, allowing us to study the effect of recursive expansion on multi-hop evidence discovery. Experiments on 2WikiMultiHopQA, HotpotQA, and MuSiQue using GPT-4.1-mini show that recursive label-driven retrieval improves answer quality over non-recursive label retrieval, with the largest gains occurring from the initial recursive expansion. The convergent variant reaches 72.60% EM and 78.50% F1 on 2WikiMultiHopQA, while deeper fixed-depth expansion produces smaller and non-monotonic changes. Additional evaluation with Qwen3-8B as the reader shows that the gain from recursive expansion is not limited to a single reader model. The code, prompts, and implementation details are publicly available at https://github.com/mehrshaad/REGLAR.",
-      "published": "2026-12-22T15:40:14Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37322v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37322v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "LLMs as Trustors: Trustworthiness Evaluation and Task Delegation in Large Language Models",
-      "authors": [
-        "Filippo Cantucci",
-        "Rino Falcone"
-      ],
-      "abstract": "LLM-based agents increasingly act as trustors in hybrid multi-agent systems, delegating tasks to humans and other agents. According to the socio-cognitive model of trust, task delegation should depend on the trustee's competence and willingness, which form its trustworthiness, and on the adequacy of the context, which can affect delegation although it is not a characteristic of the trustee. We present two studies examining whether LLMs rely on these components when evaluating a trustee and when delegating a task, and whether they are also influenced by sociability, a social feature unrelated to the task. In Study~1, five LLMs evaluated the trustworthiness of a human trustee in written scenarios describing its competence, its willingness and the adequacy of the context, some of which included irrelevant evidence. The models also reported the evidence they relied on, the dimension to which they assigned each piece (competence, willingness or context adequacy) and its weight in the evaluation. In Study~2, they chose which of two trustees, differing in competence, willingness and sociability, should carry out a task. Study~1 showed that competence, willingness and context increased trustworthiness, with interdependent effects, even with irrelevant evidence. The models selected and classified the relevant evidence almost without error, and the balance of its weights was associated with the judgment. Study~2 showed that, in delegation, competence prevailed over willingness, whereas sociability affected the choice only between otherwise equivalent trustees. These results are a further step towards predictable and auditable task delegation in LLM-based agents.",
-      "published": "2026-12-22T15:31:12Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37295v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37295v1",
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?",
-      "authors": [
-        "Chang Wu",
-        "Junfeng Wu",
-        "Hengrong Han",
-        "Rui Zhang"
-      ],
-      "abstract": "A masked diffusion model can confidently restore its own bug after remasking. When does blocking that copy repair code, and when do local edits repay a shorter retry? Choosing positions before penalizing copies gives an exact switch threshold at commitment and tight bounds of $k+1$ parallel or $2^k$ sequential trajectories for $k$ sites ($2T$ when penalty coupling shifts one target's priority over $T$ rounds). The parallel bound yields a tuning-free, one-pass two-site fallback evaluated through extraction, public (Base), and augmented (Strict) tests on MBPP and HumanEval across LLaDA, Dream, and Dream-Coder (seven to eight billion parameters). At known sites, 203 of 204 Strict gains come from Strict-passing patches (15 problems), and margins separate problems rather than masks within a problem. At original widths, our 32-call fallback beats full retries by +3.24 pp on instruction models and +4.87 pp on Dream-Coder, with no clear shift when doubling steps. Under compact retries, non-diagnostic gains span 4 problems with zero reranking headroom, and confidence remasking helps Dream-Coder mainly on empty edit lists. Auditing learned remasking (RemeDi) shows copy inertia persists after training (0.10%-0.14% flip rates), pointing DLM repair toward breaking copy lock-in and expanding candidate coverage.",
-      "published": "2026-12-22T15:30:21Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37294v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37294v1",
-      "categories": [
-        "cs.CL",
         "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "When World Models Stall: Execution-Conditioned Planning in Latent Space",
-      "authors": [
-        "Chen Lin",
-        "Hongwei Wang",
-        "Yiyang Tu",
-        "Jiacheng Zhou",
-        "Shuangkang Fang",
-        "Bin Li"
-      ],
-      "abstract": "Latent world models can plan directly from image goals, yet their objective remains Markovian and memoryless: it measures only the predicted distance to the goal and keeps no record of what the controller has already tried. When model mismatch, non-convex latent geometry, or multi-branch scale asymmetries prevent a plan from making progress, replanning from nearly the same state minimizes the same cost and reproduces the failed actions, trapping the active controller in a closed-loop limit cycle we call a stall. We propose Execution-Conditioned Planning (ECP), a framework that turns an episode's own execution history into a corrective planning signal. ECP detects stalls by comparing recent latent movement with remaining goal distance. It remembers stalled states to discourage revisits without penalizing the goal, and temporarily increases the weight of unfinished proprioceptive goal components. Inspired by DART and ACT, we pair noisy, interaction-biased training data with sustained planning corrections at inference. ECP adds no learned parameters, acts entirely through the existing action optimizer, and applies to both frozen and online-adapted world models. On PushObj, success rises from 43.7% to 72.3% (+28.6 points) with a frozen ResNet world model, surpassing online-adapting AdaJEPA (69.4%). With AdaJEPA, success reaches 77.7%. On PushT, we achieve 63.7% mean success across six visual shifts, 7.4 points above the strongest baseline. ECP improves Maze navigation without regressions and reduces Rope Chamfer distance by 30.2% with DINO-WM.",
-      "published": "2026-12-22T14:46:22Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37206v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37206v1",
-      "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent",
-      "authors": [
-        "Yufei Chen",
-        "Yukun Zhao",
-        "Lingyong Yan",
-        "Shuaiqiang Wang",
-        "Dawei Yin",
-        "Pengjie Ren",
-        "Zhumin Chen",
-        "Maarten de Rijke",
-        "Zhaochun Ren"
-      ],
-      "abstract": "On long-horizon tasks, large language model (LLM) agents solve complex workflows across many turns, but high inference latency and cost motivate transferring this capability from large models to smaller models. On-policy distillation (OPD) performs well in this setting by feeding a student's context to a teacher for dense token-level supervision. OPD faces two limitations: (i) unconditional alignment with the teacher restricts exploration and copies redundant habits; and (ii) forward teacher distributions from the student's partial context can be inaccurate and propagate errors during on-policy training. To address both issues, we propose hindsight-informed on-policy distillation (HI-OPD), which pairs standard OPD supervision as an imitation term with calibrated turn-level hindsight credit from the teacher based on the complete trajectory and outcome as a progress term and balances them through a dynamic imitation weight. In the early stage of training, the imitation term dominates so the student improves by imitating the teacher; as the student grows stronger and samples effective actions more frequently, the imitation weight reduces imitation and the progress term takes the lead. Building on the more reliable supervision provided by the teacher from complete trajectory information, the dynamic imitation weight of HI-OPD improves the student's basic capability while preserving its own exploration space. Across Qwen3-0.6B, 1.7B, and 4B on ALFWorld, WebShop, and ScienceWorld, HI-OPD outperforms reinforcement learning (RL) and OPD baselines overall and surpasses the 30B teacher across all three benchmarks at 4B. Ablations and analyses further verify its effectiveness.",
-      "published": "2026-12-22T14:41:12Z",
-      "abstract_url": "http://arxiv.org/abs/2612.37194v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.37194v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
+        "cs.CV"
       ]
     }
   ]
