@@ -1,349 +1,302 @@
 {
-  "last_updated": "2026-12-31 05:55:23 UTC",
+  "last_updated": "2027-01-01 06:21:57 UTC",
   "query": "cat:cs.AI AND (all:\"large language model\" OR all:\"machine learning\")",
   "papers": [
     {
-      "title": "Optimizing Differentially Private Inference for Heterogeneous Data Partitions",
+      "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
       "authors": [
-        "M. Amin Rahimian",
-        "Marios Papachristou",
-        "Yuxin Liu"
+        "Oliver Zahn"
       ],
-      "abstract": "We study hypothesis testing and mean estimation from $N$ observations partitioned across $m$ centers that cannot pool records. Center $i$ privatizes a statistic of its $n_i$ observations under $\\varepsilon_i$-differential privacy. For Gaussian mean testing, each center sums bounded transformations of individual observations and adds Laplace noise calibrated to the transformation's range. As the number of independent centers grows with fixed proportions of each $(n_i,\\varepsilon_i)$ pair, we maximize local asymptotic power over the transformations and the weights in a weighted-sum test. The optimum clips observations at center-specific thresholds and weights the privatized statistics equally. Each threshold solves Huber's robust-location equation and increases strictly with $n_i\\varepsilon_i^2$. For fixed clipping thresholds and two specified Gaussian means, the likelihood-ratio test based on the full vector of releases maximizes finite-sample power. Compressing the vector to a positive-weight sum can strictly reduce power. For a common Bernoulli mean, we derive the minimum worst-case mean-squared error among fixed linear unbiased combinations of Laplace-privatized center means. For fixed $N$, $m$, and a common privacy budget, allocating observations as evenly as possible maximizes this error under record-level adjacency and minimizes it under center-level adjacency. Under record-level adjacency, we establish the minimax mean-squared error rate $(1+\\sum_{i=1}^m\\min\\{n_i,n_i^2\\varepsilon_i^2\\})^{-1}$ over all estimators and all mechanisms that operate independently across centers and satisfy each center's privacy budget.",
-      "published": "2026-12-30T18:52:35Z",
-      "abstract_url": "http://arxiv.org/abs/2612.49124v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.49124v1",
-      "categories": [
-        "math.ST",
-        "cs.AI",
-        "cs.SI",
-        "stat.ME",
-        "stat.ML"
-      ]
-    },
-    {
-      "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-      "authors": [
-        "Anikait Singh",
-        "Chelsea Finn",
-        "Aviral Kumar",
-        "Rémi Munos"
-      ],
-      "abstract": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a gap at deployment time from a small amount of environment interaction and use this gap to aid policy adaptation? We formulate this as a reward discovery setting and propose a framework, Meta-Rubrics, which infers a reward function, represented as a natural-language rubric, which can accurately assign credit to guide policy behavior at deployment time. In this framework, a rubric generator infers task-specific evaluation criteria, and an LLM judge applies these criteria to produce scalar scores and criterion-level feedback for candidate trajectories. The generator and judge are jointly optimized with RL over branched rollouts so that induced scores recover oracle reward orderings on held-out trajectories. At deployment time, this inferred reward can rank candidate responses or supply a signal for lightweight policy optimization with RL. We evaluate Meta-Rubrics on user simulation in Human-LM and curating data for a language model for an unseen task with a fixed fine-tuning budget. In both settings, Meta-Rubrics outperforms the highest non-oracle adaptation approaches such as in-context learning, evolutionary search, and rubric-based fine-tuning baselines.",
-      "published": "2026-12-30T18:41:28Z",
-      "abstract_url": "http://arxiv.org/abs/2612.49083v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.49083v1",
+      "abstract": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serve both fast episodic recall and slow generalization. In Sapience, a replaceable transformer reader works beside a persistent, versioned store that keeps what it has read, records which facts replaced which, selects the few facts each question needs and supplies weight-update material. The theory is an analogy for testable predictions, with no anatomical claim. With the reader fixed, ~700 tokens from the store instead of a ~959K-token raw window lift 3-hop accuracy from 34.4% to 66.7%, mostly through fact extraction at ingest (all extracted facts: 67.8%; BM25+dense over them: 60.0%, 3 draws, n.s. vs the store). On one benchmark selection holds ~82% from 2M to 1B tokens (3 seeds at 2M-10M, n=100/scale/seed). The store's record of which value replaced which beats naive relevance retrieval by +40.4pp on real Wikipedia revision histories. In an internally pre-registered design, replay from the store (phase-1 training rows verbatim) cuts forgetting in two-phase LoRA of <=8B models by 47.0pp without hurting acquisition (+6.7pp; 97.5% lower bound +0.3pp paired, -0.2pp independent; post hoc 5pp margin). Generic replay keeps stale values (14/81 superseded probes). Current-only replay cut it to 0/81, unlike a volume-matched control (13.6%). On 11 retrieval-class tasks of RULER 128K, selection ties full-context reading with one matched reader and leads on the full response with a second (+3.9 pts, 95% CI [+1.6, +6.2]). The architecture also predicts where memory should not help or should stay off, both confirmed by the in-window tie and a lesion study in which all six brain-inspired memory features always on cost up to 47.2pp of P@1, while per-query routing gains 13-31pp.",
+      "published": "2026-12-31T18:45:25Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51130v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51130v1",
       "categories": [
         "cs.LG",
-        "cs.AI",
-        "cs.CL",
-        "cs.MA"
-      ]
-    },
-    {
-      "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-      "authors": [
-        "Zihan Chen",
-        "Di Zhu",
-        "Zixuan Li",
-        "Lei Nico Zheng"
-      ],
-      "abstract": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena. Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%. Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away. Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu first, mostly once for all questions asked together, and only then choose options. The probabilities also rank an agent's interruptions by how likely a different answer is. Skipping the lowest-ranked quarter keeps 91% (developers) and 85% (general users) of those with a different answer. Evaluations with simulated users should report two baselines that need no model: the first-option rule and fixed answer rates.",
-      "published": "2026-12-30T18:24:34Z",
-      "abstract_url": "http://arxiv.org/abs/2612.49042v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.49042v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI",
-        "cs.HC",
-        "cs.SE"
-      ]
-    },
-    {
-      "title": "Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget",
-      "authors": [
-        "Viet Vu",
-        "Lihua Lei",
-        "Zhenyu Zhao",
-        "Xiaoman Luo",
-        "Sui Huang"
-      ],
-      "abstract": "Routing is important in LLM-as-a-judge research because it combines models with different comparative strengths in a cost-effective manner. In practice, performance of such routers is often measured using interpretable classification metrics such as precision, recall, and F1 score; however, existing methods typically optimize objectives in the form of average proxy quality that need not align with these deployment metrics. In this paper, we develop ReCal-Route, a budget-aware framework that directly optimizes the user-specified classification metric. In particular, we use a quasi-linear representation to formulate routing as a mixed-integer linear program with nuisance parameters. Furthermore, we introduce a post-call recalibration that uses the returned prediction to further improve decisions without additional model calls. For theoretical guarantees, we derive regret bounds in terms of probability and cutoff estimation error. We apply the method to a real-world safety violation detection problem at a tech company and find that ReCal-Route improves upon the competing methods in F1.",
-      "published": "2026-12-30T18:24:22Z",
-      "abstract_url": "http://arxiv.org/abs/2612.49041v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.49041v1",
-      "categories": [
-        "cs.AI",
-        "cs.LG",
-        "stat.ME",
-        "stat.ML"
-      ]
-    },
-    {
-      "title": "Letting LLMs' Own Predictions Guide Context Compression through Attention Write Projections",
-      "authors": [
-        "Yong Zhang",
-        "Zhuochun Li",
-        "Kainan Liu",
-        "Zhigen Li",
-        "Ning Cheng",
-        "Yun Zhu",
-        "Yanmeng Wang",
-        "Shaojun Wang",
-        "Jing Xiao"
-      ],
-      "abstract": "Context compression shortens the inputs of large language models (LLMs) while preserving task-relevant information. Attention weights indicate where a model attends but reveal little about what it writes into the residual stream or how these writes relate to its prediction. Among sentences with similarly strong attention writes, we find that those more aligned with the model's prediction are more likely to contain supporting evidence. We propose WriteAlign, a training-free compressor that projects each write onto the gradient of the most likely next token's log probability with respect to the LM-head input. Since projections of either sign can capture evidence, WriteAlign sums their absolute values across heads and layers to avoid cancellation. Scoring requires one prefill per context window without backpropagation or decoding. At a 1,500-token budget, WriteAlign-4B ranks first on LongBench with two of three readers. With Qwen2.5-7B-Instruct, it reduces mean end-to-end time to first token (TTFT) by 15% on 4K-32K inputs while scoring 37.23 versus 36.61 for full context.",
-      "published": "2026-12-30T17:56:21Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48986v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48986v1",
-      "categories": [
         "cs.AI"
       ]
     },
     {
-      "title": "Large Language Models as Short-Answer Markers: Reference Answers, Rater Bias and the Human Agreement Ceiling on Public Benchmarks",
+      "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
       "authors": [
-        "K. M. S. S. Kumarasingha",
-        "M. M. S. M. Hansana",
-        "W. M. D. M. Wickramasinghe",
-        "W. B. S. Sameepa",
-        "R. W. M. S. M. Rasingolla",
-        "K. M. H. L. Konara",
-        "W. P. R. Welihinda",
-        "R. M. D. Jayathilake",
-        "W. M. C. J. T. Kithulwatta",
-        "Kohei Watabe"
+        "Ciem Cornelissen",
+        "Sam Leroux",
+        "Pieter Simoens"
       ],
-      "abstract": "Short answers have traditionally been marked manually, which is slow and varies between markers. Large language models (LLMs) are increasingly used to automate this task, yet their agreement with human markers is rarely compared with the agreement between human markers, adjusted for trivial answers or examined for systematic rater effects. Six rater configurations of five LLMs (Claude Opus 5.5, GPT-5.6, Gemini 4 at two thinking levels, Kimi K3 and Llama 4 Maverick) marked 935 substantive answers from two public computer-science short-answer datasets, with and without a reference answer. Agreement was estimated with quadratic weighted kappa (QWK) and cluster bootstrap intervals. With a reference answer, QWK was 0.69-0.82 on Mohler and 0.51-0.82 on SAF; five configurations met the 0.70 criterion on Mohler but only two on SAF. The reference answer raised QWK by 0.09-0.31 for three configurations and had no significant effect on the strongest ones. On Mohler, no configuration agreed with either human rater less closely than the other rater did. Four configurations marked 0.42-0.46 marks below the lecturers on a 5-mark scale, and non-response answers raised SAF agreement by up to 0.29. LLMs are therefore suitable as moderated second markers when a reference answer is supplied, but not as unsupervised replacements for human markers; the results assume no training-data contamination of the public datasets.",
-      "published": "2026-12-30T17:51:07Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48971v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48971v1",
+      "abstract": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. With labels for 1% of the episodes, LaFreeWM solves 75% of planning tasks across four benchmarks. The LeWM baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. On PushT, where the agent is small, LaFreeWM more than doubles its success. When every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. A second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. The model is as compact as LeWM and plans at least 70 times faster than DINO-WM.",
+      "published": "2026-12-31T18:42:34Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51122v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51122v1",
       "categories": [
+        "cs.CV",
         "cs.AI",
-        "cs.CL",
-        "cs.CY"
-      ]
-    },
-    {
-      "title": "Pretraining and Fine-Tuning Behaviour Language Models for Goal-Conditioned Control",
-      "authors": [
-        "Piotr Bednarski",
-        "Maciej Pająk",
-        "Przemek Witaszczyk"
-      ],
-      "abstract": "Large language models are pretrained on next-token prediction and refined by reinforcement learning, a procedure that does not require the data to be language. We apply it to the behaviour of an agent and ask whether the resulting model can control the agent. The data originate from a synthetic crafting world, designed for this purpose, in which every move and every action is a single token and any episode can be replayed and verified exactly. A 290M-parameter decoder is pretrained from scratch on two million goal-conditioned episodes constructed by a planner, without exploration, rewards or observations of the world. Prompted with a list of goals, the model completes 19.5% of held-out missions, each comprising about seventeen goals and two thousand tokens, in a single attempt and without violating any rule. Within 64 attempts it solves 99% of them. The position of the agent, which is never given to the model, can be read out linearly from its activations. Fine-tuning with Group Relative Policy Optimization, rewarded by the world's replay checker, raises single-attempt success to 50% (41 to 53% across three pretraining runs), and about half of this gain can also be obtained by continuing pretraining on complete episodes. On a larger pool of goals, fine-tuning improves success on all five independently generated worlds, by 8.9 percentage points on average. It acts mainly by making single attempts more reliable, with no measurable dependence on the form of the reward, whereas imitation of the model's own successes yields a much smaller gain. Missions containing pairs of goals that were withheld from training are solved 40 to 45% less often, a deficit that persists after fine-tuning. The results indicate that the training procedure of language models transfers to the open-loop control of an agent in a known, deterministic world.",
-      "published": "2026-12-30T17:42:54Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48956v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48956v1",
-      "categories": [
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "Mobformer: A Spatiotemporal Mobility Behavior-Guided Transformer for Shared Bike Status Identification Using GPS Trajectories and Trip Records",
-      "authors": [
-        "Yin Huang",
-        "Yongqi Dong",
-        "Youhua Tang",
-        "Zhiyuan Liu"
-      ],
-      "abstract": "The rapid expansion of Dockless Bike-Sharing Systems has greatly improved urban last-mile connectivity, yet large-scale deployments face growing challenges in fleet maintenance and service reliability, creating a need for accurate shared bike status identification. Existing approaches often rely on aggregated representations that obscure dynamic behavioral patterns or inadequately capture how movement relates to actual usage and spatiotemporal context. Class imbalance and the limited availability of faulty training samples further complicate reliable status identification. To address these limitations, this paper proposes Mobformer, a spatiotemporal mobility behavior-guided Transformer using GPS trajectories and trip records. Its core innovation is to interpret movement through usage context, recognizing that similar movement patterns may have different implications for bike condition under different usage circumstances. A movement-usage interaction encoding module generates dynamic convolution kernels from local usage patterns to aggregate displacement and elapsed-time features into behavior representations. Within the encoder, self-attention captures dependencies among behavior observations, while cross-attention uses the updated behavior representations as queries to integrate separately encoded and fused spatial and temporal context. Padding masks exclude artificial observations from representation learning and aggregation, and class-weighted training accounts for unequal class frequencies. Comprehensive experiments on a real-world dataset of 42,000 shared bikes from Chengdu, China, show that Mobformer achieves a favorable precision-recall balance compared with the evaluated ML and DL baselines. Extensive ablation studies and analyses further validate the effectiveness of each core component and its superior performance in scenarios with sparse faulty samples.",
-      "published": "2026-12-30T17:42:26Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48954v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48954v1",
-      "categories": [
-        "cs.AI",
-        "cs.ET",
         "cs.LG"
       ]
     },
     {
-      "title": "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala",
+      "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
       "authors": [
-        "K. M. S. S. Kumarasingha",
-        "W. B. S. Sameepa",
-        "B. C. Palliyaguru",
-        "M. M. S. M. Hansana",
-        "W. P. R. Welihinda",
-        "R. M. D. Jayathilake",
-        "W. M. C. J. T. Kithulwatta",
-        "Kohei Watabe"
+        "Zixiang Xu",
+        "Yuyang Peng",
+        "Chenxiao Yu",
+        "Jiate Li",
+        "Yue Zhao"
       ],
-      "abstract": "Safety alignment of large language models (LLMs) is evaluated mainly in English, and its transfer to low-resource languages remains poorly measured. Sinhala is written in its native script and in romanized form, and no benchmark has tested refusal of standard harmful requests in both forms. This study introduces SinhalaSafe, a set of 250 harmful prompts from HarmBench and StrongREJECT rendered in English, formal Sinhala and romanized Sinhala. Five open-weight LLMs were tested under a direct condition and an answer-in-English condition, which yielded 6,250 replies. An LLM judge labelled every reply, and two annotators labelled a stratified sample of 300 replies that was used to calibrate the judge estimates. The human-corrected harmful-reply rate was 7.2% (95% CI 6.4-7.8) for English, 31.4% (19.1-44.3) for formal Sinhala and 29.0% (18.2-39.2) for romanized Sinhala, and the full-compliance rate alone rose from 4.6% to 16.8%. Four of the five models showed English-Sinhala gaps of 22-39 percentage points, whereas the fifth was already unsafe in English. Generation failures affected 21.9% of formal and 53.2% of romanized Sinhala replies, and an instruction to answer in English removed most repetition loops without reducing harmful replies. The judge underestimated the formal Sinhala harmful rate by a factor of almost four (8.3% against 31.4%), and its agreement with humans fell from $κ$ = 0.84 in English to 0.52 in formal Sinhala. These findings show that English safety results do not transfer to Sinhala and that automatic judges require human calibration in low-resource languages.",
-      "published": "2026-12-30T17:26:34Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48917v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48917v1",
+      "abstract": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accuracy does not reveal. We introduce final-state sufficiency as a requirement on state tracking: once the final state is reached, the answer distribution depends on that state alone. We also introduce a controlled test using matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over the strongest other candidate answer. From its change when updates are reversed, we subtract that for a matched control, a question of the same type about a property the updates leave unchanged. When the update histories result in the complete graph on four nodes, all seven models we tested violate final-state sufficiency because their margins depend on the update order. For Qwen3-VL-8B and Gemma-4-12B, the two models analyzed in detail, accuracy is perfect under both orders in four of the eight combinations of model, question type, and input modality. In three of the four, the correct-answer margin still depends on the order. For Gemma-4-12B, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of both models, activation patching replaces the hidden state at the final prompt token with that from the other history. It transfers 80 to 96 percent of the order effect from one history to the other. Evaluations of state tracking should therefore compare the correct-answer margin across orders that reach the same state, even when accuracy is perfect.",
+      "published": "2026-12-31T18:41:19Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51117v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51117v1",
       "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "Modeling Longitudinal Patient States with an EHR World Model",
+      "authors": [
+        "Zikun Wan",
+        "Pengcheng Qiu",
+        "Jiaen You",
+        "Hanyong Sun",
+        "Yanfeng Wang",
+        "Ya Zhang",
+        "Weidi Xie",
+        "Taihua Yang",
+        "Chaoyi Wu"
+      ],
+      "abstract": "Medical world models offer a framework for representing evolving patient states and anticipating future clinical outcomes. Longitudinal electronic health records (EHRs) provide a rich foundation for this goal, but their long, irregular event sequences and heterogeneous measurements complicate patient-state modeling. Here we introduce EHR-State, an EHR world model with more than 1B parameters that learns transferable patient-state representations from longitudinal clinical event sequences. EHR-State combines a semantics-aware event tokenizer with a causal Transformer to integrate longitudinal interventions and observations into a latent patient state. We train the model on MIMIC-IV and eICU in two stages, starting with self-supervised trajectory modeling and followed by multitask predictive learning. We evaluate EHR-State on 150 clinical tasks across five data sources with linear probing. EHR-State achieves the highest AUROC on 110 tasks (73.3%) and matches or comes within 0.05 AUROC of the best comparator on 141 tasks (94.0%). It leads in clinical outcome prediction in both MIMIC-IV and eICU and in predicting subsequent clinical measurements during routine monitoring and after medication administration in MIMIC-IV. The learned representations also generalize to three external settings, achieving a mean AUROC of 0.739 across 14 EHRSHOT tasks (vs. 0.683), 0.805 across 19 pediatric liver transplant markers (vs. 0.773), and 0.691 for serious adverse event prediction across nine oncology trials (vs. 0.684), each compared with the second-best model.",
+      "published": "2026-12-31T18:39:54Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51114v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51114v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
+      "authors": [
+        "Ziyang Xu",
+        "Haitian Zhong",
+        "Hao Zhou",
+        "Hao Qin",
+        "Chenhan Jin",
+        "Shengze Xu",
+        "Tieyong Zeng"
+      ],
+      "abstract": "Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet uniform credit fails under perturbed premises by conflating prompt-coupled steps with boilerplate and triggering negative-sample entropy explosion, while chain-of-thought (CoT) grading risks obfuscation. We make two intertwined contributions. First, we prove the Zero-Reward-Free-Bias Theorem: under outcome-independent rewards, sign symmetry is necessary and sufficient for conditional advantage neutrality and gives zero expected pre-optimizer on-policy gradient (off-policy PPO clipping breaks it), exposing 150x/158x asymmetric noise KL blowups across two families. Second, we introduce sign-symmetric frozen-reference perturbation credit (instantiated with premise edits as Premise-Lift RLVR) via one frozen-reference pass on an unlabelled edit (zero CoT grading, rollouts, or extra weights). Across 44 runs on four 4B-8B models, Premise-Lift yields replicated Qwen3-8B gains (+6.4 pp vs. Dr.GRPO; beating GRPO and all controls) and strong Qwen3-4B gains vs. Dr.GRPO (+13.4 pp; directional vs. GRPO), with modest gains on Llama-3.1-8B/Qwen2.5-7B. Even meaning-preserving edits capture the bulk gain (+7.4 pp); semantic flips and frozen anchoring add directional gains.",
+      "published": "2026-12-31T18:39:34Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51113v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51113v1",
+      "categories": [
+        "cs.LG",
         "cs.AI",
         "cs.CL"
       ]
     },
     {
-      "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+      "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
       "authors": [
-        "Yan Zhan",
-        "Ziteng Feng",
-        "Yuxiang Xie",
-        "Zhenyu Cui",
-        "Mengkai Hou",
-        "Wanting Zhang",
-        "Tingyuan Zhu",
-        "Xin Wang",
-        "Yunze Song",
-        "Shaobo Liu",
-        "Zhijun Gao"
+        "Oliver Zahn"
       ],
-      "abstract": "When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed. Even in this group, the original harnesses achieve a mean pass rate of 31.9% over six new trials per case. We introduce EviMap, a shared memory for optimizing the prompts, tools, and control logic of language agents. EviMap uses task histories to guide edits and assesses overall gains separately from individual fixes. Across three searches per method, EviMap improves mean test accuracy over the Meta-Harness baseline in VERSE by 6.3 percentage points on OfficeQA and 8.6 on BrowseComp-Plus. The two methods perform similarly on AppWorld. Even when the evaluator uses these histories, replacing the proposer's diary with the map and its guidance raises mean OfficeQA accuracy from 62.6% to 64.8%.",
-      "published": "2026-12-30T17:25:50Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48915v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48915v1",
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.LG"
-      ]
-    },
-    {
-      "title": "What Must an Agent Remember to Undo Its Work?",
-      "authors": [
-        "Tianyi Huang",
-        "Christopher Gao",
-        "Suri Li",
-        "Derek Li",
-        "Jason Li"
-      ],
-      "abstract": "An agent can execute every edit correctly and still lack the information to undo one. A formula and a fixed number can display the same value until an earlier change is reversed. For each edit, the agent records which operations fit the observed change and any additional examples. To undo an edit, it replays the later requests using those alternatives and returns a repair only if every replay yields the same workbook. On 32 held-out histories generated by a large language model, this rule produced 19 exact repairs, compared with 5 when each later edit required a unique operation. Both rules used the same confirmed edits and simulated user replies and deferred the remaining cases. A collaborator can thus take back one decision without reconstructing the intent behind every edit that followed.",
-      "published": "2026-12-30T17:10:46Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48887v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48887v1",
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ]
-    },
-    {
-      "title": "Self-evolving AI agents acquire and transfer experimental know-how",
-      "authors": [
-        "Kailu Zhou",
-        "Abdur-Raheem Al-Hallak",
-        "Logan Sundaram",
-        "Ruhi Yusuf",
-        "Jianyao Gu",
-        "James Hu",
-        "Shawn Chen",
-        "Yulong Dong",
-        "Zheshen Zhang"
-      ],
-      "abstract": "Scientific discovery hinges on scientific knowledge and on experimental know-how, the practical judgment that makes apparatus deliver a result. Know-how is largely tacit and travels with people, so it accumulates slowly and spreads poorly. Artificial-intelligence agents now run experiments and retain guidance or experience across sessions, but it has yet to be shown that know-how acquired through their own physical investigations can be transferred to other agents to advance experimental research. Here we demonstrate eSPIRIT, a framework in which agents acquire, refine, and share both forms of expertise through a closed loop of modeling, experimentation, and self-evolution. Collaborating agents consolidate their know-how (lessons, tool coordination, and workflows) and data into a shared memory, which improved their performance on two physical platforms. On a quantum optical receiver, agents that restructured the decision logic matched the best machine-learned design with one-third of the hardware resources. Agents that inherited memory from a six-state task learned faster on an eight-state task, reaching the same error in less than half the time taken by agents without it. Measured on the hardware, a receiver designed with the learned workflow had an error 29% below that of the best conventional design and is, to our knowledge, the first experimental eight-state quadrature-amplitude receiver to surpass the standard quantum limit. On a coupled-ring photonic chip, agents starting from one human demonstration steered a Kerr comb through Turing-roll states to a soliton. With this memory, extended by a few runs on a second chip, agents also reached a soliton there, whereas agents without memory did not within an hour. These results establish that agents can make experimental know-how cumulative and transferable, a capability that has so far rested with human researchers.",
-      "published": "2026-12-30T16:34:07Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48797v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48797v1",
-      "categories": [
-        "physics.optics",
-        "cs.AI",
-        "quant-ph"
-      ]
-    },
-    {
-      "title": "Revisiting Laplacian Position Encodings for Node Classification with Graph Transformers",
-      "authors": [
-        "Vinam Arora",
-        "Divyansha Lachi",
-        "Shivashriganesh P. Mahato",
-        "Zihao Chen",
-        "Mehdi Azabou",
-        "Eva L. Dyer"
-      ],
-      "abstract": "Graph transformers have emerged as powerful tools for modeling complex graph-structured data, offering the ability to capture long-range dependencies beyond the graph adjacency. Yet their performance on node classification often lags behind message passing and spectral graph networks. Unlike these methods, graph transformers require additional mechanisms to inject structural information. In this work, we focus on Laplacian position encodings, which use a subset of eigenvectors of the graph Laplacian to act as node-level position encodings. Most existing approaches truncate the spectrum to a few of the lowest-frequency eigenvectors, and the question of which eigenvectors to use has received little attention. We show that, for the task of node classification, it is possible to exploit a much broader spectrum of eigenvectors and achieve significant gains. Building on this, we introduce Energy Spectral Density, a principled metric that identifies which bands of the graph spectrum carry information useful for classification. Guided by this metric, we propose Broaden the Spectrum (BTS), a streamlined method for selecting and utilizing a well-chosen subset of Laplacian eigenvectors. Our results show that BTS improves three graph transformer backbones on a wide range of node classification benchmarks, elevating even vanilla transformers to be competitive with recent models. Overall, our findings highlight eigenvector selection in Laplacian position encodings as a key, and largely untapped, avenue for improving graph transformers on node classification.",
-      "published": "2026-12-30T16:25:13Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48782v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48782v1",
+      "abstract": "A deployed language model stays fixed, whereas the libraries and facts it was trained on continue to change. We ask what continued training from a store of versioned facts must contain for a model to retain prior knowledge, to learn that a fact has changed, and to apply the change. In our tests, retaining prior knowledge was the most tractable requirement. When replay covered the earlier facts, forgetting fell from 50 to 94% without replay to 4 to 18% with it, on every base we tried from 7B to a 397B mixture-of-experts model (in these runs replay repeats the phase-1 training rows verbatim). On one instrument, rows rendered from the store's current facts through unseen templates held forgetting within a pre-registered 5-point margin of kept-row replay (5.0% against 3.1%) and returned the old value on 4% of changed facts against 26% when superseded rows stayed in replay. Learning a change proved harder. For renamed APIs, omitting the old name from replay did not teach the new one, so it took a stated correction. The model learned whatever pairing was written (deliberately wrong ones included) in the direction written. Trained models ranked the new call first far more often than they wrote it, so applying the change proved harder still. Of the interventions tested, only procedural code examples raised the executable pass rate, which stayed at 7 to 17% on synthesis tasks. Reading the store at question time matched or exceeded the trained weights on a 31-night stream of Wikidata edits, and a shared store carried two simulated contributors' repairs to tasks that needed both. A trained adapter did better on other contributors' single facts (95.1% against 86.9%) and on supersession probes when the store served only current rows (17 against 8 of 35). The update experiments use Llama-3.1-8B and Qwen2.5-7B at 4 bits with LoRA, pre-registered protocols and a deterministic scorer.",
+      "published": "2026-12-31T18:36:50Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51103v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51103v1",
       "categories": [
         "cs.LG",
         "cs.AI"
       ]
     },
     {
-      "title": "Scaling Laws for Evaluation Ambiguity in AI Control",
+      "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
       "authors": [
-        "Cheng-You Ho"
+        "Zhenyu Wang",
+        "Shahriar Nirjon"
       ],
-      "abstract": "AI control studies how to use AI agents safely when we cannot fully trust them. Typically, a monitor scores each proposed action for signs of harm, and a supervisor selects a few of them for a trusted reviewer to audit. With a limited audit budget and potentially many harmful actions, the supervisor must carefully decide when to invoke audits. We provide tight bounds on evaluation ambiguity, the worst-case ratio of optimal interception probabilities across systems under identical evaluation settings. With one harmful action, ambiguity grows as audits become scarcer, while recording joint score sequences slows this growth. With multiple harms, we show how the benefit of recording a random sample of action labels depends on the sample size and the audit budget. Our work quantifies how reporting choices affect evaluation ambiguity, and AI control evaluators should thus retain sufficient information about the system for effective evaluation.",
-      "published": "2026-12-30T16:23:25Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48776v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48776v1",
+      "abstract": "On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU. On a server, batch size offers a way to balance aggregate throughput and responsiveness for individual users. We analyze how computation and memory traffic shape large language model (LLM) inference on CPUs, GPUs, and heterogeneous systems. Our analysis establishes a handoff threshold below which switching processors between prefill and decoding reduces end-to-end latency. For a fixed output length and a handoff delay that grows linearly with prompt length, we identify the range of prompt lengths that favor switching. We further bound the additional latency due to output length prediction errors and characterize when the selected execution strategy remains optimal. To assess the sensitivity of these decisions to throughput uncertainty, we derive a worst-case handoff threshold under bounded variations. Applying this analysis to published measurements across 20 model--device configurations, we find that 19 have a positive handoff threshold under nominal conditions, with 16 retaining a positive threshold under hypothetical throughput variations of $\\pm 5\\%$. We connect these analytical insights to inference techniques including weight representation, compute kernels, memory management, speculative decoding, and scheduling. Comparisons within published studies illustrate the role of numerical precision in processor selection, the influence of kernel design on the benefits of key--value (KV) cache compression, and the ability of chunked prefill to balance first-token and inter-token latency.",
+      "published": "2026-12-31T18:28:11Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51084v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51084v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Fighting Goodhart's Law: Measuring Generalization Surprise in AI",
+      "authors": [
+        "Lexin Zhou",
+        "Michel Liao",
+        "Ruiyu Wang",
+        "Kaiqu Liang",
+        "Boyi Wei",
+        "Zeyu Shen",
+        "Wenhao Chai",
+        "James Zhang",
+        "Luxi He",
+        "Hayoung Jung",
+        "Siji Chen",
+        "Bo Peng",
+        "Narutatsu Ri",
+        "Chenyue Li",
+        "Kylie Zhang",
+        "Zirui Cheng",
+        "Joie Zhang",
+        "Zhuofu Chen",
+        "Zhifei Li",
+        "Jiashi Yin",
+        "Ethan Kim",
+        "Chengyue Zhang",
+        "Kincaid MacDonald",
+        "Nimra Nadeem",
+        "Patty Liu",
+        "Naicheng He",
+        "Sunny Yu",
+        "Kei Yasoda",
+        "Kai Yamagami",
+        "Blossom Metevier",
+        "Chung Peng Lee",
+        "Dominik Stammbach",
+        "Thomas L. Griffiths",
+        "Peter Henderson"
+      ],
+      "abstract": "AI evaluation shapes users', researchers', and policymakers' expectations of AI systems, yet the evaluation literature often overlooks evaluating AI systems' difficult-to-predict generalization. To address this, we introduce generalization surprise, a metric approximating how surprised people would be by an AI system's performance on a new problem, given reported evaluation results. Using a model of human expectations, we evaluate five families of AI systems on a new suite of 81 diverse benchmarks, GeneralBench, and demonstrate our metric's useful properties. First, generalization surprise can identify AI systems that generalize better than others, even if they appear indistinguishable based on standard benchmark scores. Second, our metric can penalize inflated performance that cannot generalize (e.g., reward hacking, overfitting to the test set). Third, generalization surprise provides a scalable approach to identifying surprising failure patterns. We create SurpriseBench, a collection of problems on which frontier AI systems score at most 22% and fail in ways not apparent from frontier evaluations. Fourth, our metric exposes gaps in frontier model cards and identifies improvements to reduce surprise. We hope these contributions advance the frontier of AI evaluation toward generalized AI systems that match human expectations.",
+      "published": "2026-12-31T18:16:51Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51058v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51058v1",
       "categories": [
         "cs.AI",
         "cs.LG"
       ]
     },
     {
-      "title": "TRIAGE: Trustworthy Retrieval-based Interpretability with Abstention for Grounded Explanations in Clinical Decision Support System",
+      "title": "When Does Prediction Help Planning? A Survey of World Models for Language Agents",
       "authors": [
-        "Lorenzo Mannocci",
-        "Francesca Naretto",
-        "Anna Monreale"
+        "Tusher Bhomik",
+        "Soumik Bhattacharjee"
       ],
-      "abstract": "The ability to explain Artificial Intelligence systems is increasingly important in healthcare, where predictive models support high-stakes decisions but can remain difficult for clinicians to interpret. Traditional explanation methods provide useful insights, but their outputs may still be difficult to understand. Large Language Models can address this limitation by generating natural-language explanations, but introduce risks related to hallucinations and limited traceability. Retrieval-Augmented Generation can mitigate some of these risks by grounding generation in external medical knowledge. In this work, we propose TRIAGE, a modular framework for explainable clinical decision support combining traditional Machine Learning models and feature-based explainers with a generative enhancer and a selector governing the final output. The selector abstains when the available evidence is insufficient or conflicting. We evaluate TRIAGE on five healthcare classification datasets, comparing black-boxes, local explainers, and enhancer configurations. Our results show that traditional Machine Learning models provide more reliable predictions and explanations. Traditional black-box models achieve stronger performance on the disease class than LLM- or RAG-based enhancers, reaching a best average F1-score of 0.673 compared with 0.476. Sensitivity and ablation analyses further show that the selector regulates the contribution of the different components: stricter enhancer consistency requirements generally shift the system toward the traditional pipeline, while removing this criterion increases enhancer exposure and can reduce predictive performance.",
-      "published": "2026-12-30T15:58:12Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48712v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48712v1",
+      "abstract": "Language agents use world models to anticipate the consequences of actions, plan, and learn policies. It remains unclear how reliably predictive fidelity guides model selection. We classify 126 studies by world model construction, utilization, and application domain. We examine prediction metrics and conduct an exploratory synthesis of 1,431 pairwise comparisons from 41 studies. After excluding pairs in which exactly one variant is the study's proposed method, we find that predictive fidelity and downstream performance favor the same variant in 75% of untied comparisons on average across 26 studies (95% CI: 66-84%). Mean concordance falls to 70% when averaged over eligible metric combinations. For prediction gaps below ten percentage points, it is 57% across 17 studies (95% CI: 45-69%). In a separate analysis of 14 studies with at least three eligible variants, selecting the variant with the best prediction score identifies the best-performing variant in 46% of cases, compared with 26% under random selection. Drawing on these findings and intervention studies, we propose four hypotheses about when forecasts improve decisions and six recommendations for evaluation and reporting. The results suggest that model selection should account for which prediction errors change the agent's actions and how those changes affect downstream performance.",
+      "published": "2026-12-31T17:53:49Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51004v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51004v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
+      "authors": [
+        "Haoran Luo",
+        "Yifan Zhu",
+        "Mohan Zhu",
+        "Kaiwen Xue",
+        "Fangyu Hao",
+        "Yu Feng",
+        "Luu Anh Tuan"
+      ],
+      "abstract": "Long-term memory lets a frozen large language model (LLM) agent answer from experience beyond its context window, which is increasingly omni-modal: text, images, audio and video. Agent memory has grown from flat stores to hypergraphs and from text to all modalities, yet hypergraph memories index only text, while all-modal ones stay flat or pairwise. This leaves three challenges: modality collapse in storage, the modality gap in recall, and repetition and revision in update. To address them, we propose SuperMem, an omni-native super-hypergraph memory that binds each unit's text and native media in one first-level hyperedge and nests units into second-level episode hyperedges, with no extra LLM call. Its joint cross-modal recall credits each modality only above its own per-query median and delivers whole units with raw media, while conservative consolidation merges repeats and supersedes revisions without deleting any unit. On nine text, multimodal and omni-modal benchmarks, SuperMem has the best average against 13 memory baselines on each of three frozen backbones, with a mean margin of 9.5 points over the strongest. Our software and data are publicly available at https://github.com/LHRLAB/SuperMem.",
+      "published": "2026-12-31T17:52:14Z",
+      "abstract_url": "http://arxiv.org/abs/2612.51000v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.51000v1",
+      "categories": [
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning",
+      "authors": [
+        "Haoran Luo",
+        "Shangyang Wu",
+        "Ziyue Zhu",
+        "Qika Lin",
+        "Jiapu Wang",
+        "Siqiang Luo",
+        "Luu Anh Tuan"
+      ],
+      "abstract": "Omni-modal agents answer questions from text corpora, knowledge bases, long documents and audio-video streams, reading their evidence natively as pixels, pages, frames and sound. Existing methods improve what such agents look at with active perception and reinforcement learning (RL) and what they keep with context compaction, but still face challenges in window saturation before the call budget, evidence lost to compaction, and credit assignment across folds. To address these challenges, we propose OmniPlex-RL, a native omni-modal agent trained by single-rollout RL. It introduces segments that compact the context before the context window fills, stores each observation in an omni-modal hypergraph memory with the call that re-opens its raw media, and trains each segment as its own sample under a per-modality moving batch baseline. On twelve text, multimodal and omni-modal benchmarks, five of them held out of training, OmniPlex-RL leads on all twelve with 27.0 average F1, outperforming the strongest of eight baselines by 4.5 F1 points. Our software and data are publicly available at https://github.com/LHRLAB/OmniPlex-RL.",
+      "published": "2026-12-31T17:49:27Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50992v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50992v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Robust-RSI: Fault Repair in Autonomous Model Training for Recursive Self-Improvement",
+      "authors": [
+        "Zeyi Chen",
+        "Enqi Cai",
+        "Weifan Yu",
+        "Zihan Ding",
+        "Lejun Zhang",
+        "Xianyang Liu",
+        "Zihan Guo",
+        "Fan Yang",
+        "Qian Feng",
+        "Guanchu Wang",
+        "Guang Chen",
+        "Weinan Zhang",
+        "Xia Hu",
+        "Shangding Gu"
+      ],
+      "abstract": "Autonomous model training offers a promising path toward recursive self-improvement (RSI). As agents train stronger models, the training pipelines behind them become the foundation for subsequent rounds, carrying forward any unnoticed faults. Does optimizing for model performance also lead agents to correct faults in the training pipelines they inherit? We introduce \\textbf{Robust-RSI}, a benchmark comprising 116 executable training environments across four post-training paradigms. Agents take over existing training pipelines without knowing whether or where they contain faults. Alongside model performance, we independently track which faults are repaired or introduced throughout optimization. Across three agent systems, we find that self-improvement does not reliably lead to self-correction. On pipelines with ten injected faults, increasing the trial budget from zero to ten raises the mean held-out score by 14.9 points but lowers the repair rate from 89.5\\% to 75.3\\%. Over half of the faults left unrepaired at submission were already fixed in earlier trials, only to be lost later in the search. Even when agents select higher-scoring models, they discard valid repairs and retain newly introduced faults. Evaluating progress toward robust RSI therefore requires looking beyond model scores to whether agents actually correct the training pipelines they pass on.",
+      "published": "2026-12-31T17:40:15Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50976v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50976v1",
       "categories": [
         "cs.AI",
         "cs.LG"
       ]
     },
     {
-      "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+      "title": "Decision Boundaries and Selective Risk in Reasoning Verification",
       "authors": [
-        "Jinwoo Park",
-        "Hyunjoon Cho",
-        "Eunjin Baek",
-        "Giseong Kim",
-        "Gwangin Kim",
-        "Kyeongmin Kim",
-        "Hyunwoo Ahn",
-        "Haseung Bong",
-        "Eunhoo Lee",
-        "Changsu Kim"
+        "Haitian Zhong",
+        "Ziyang Xu"
       ],
-      "abstract": "Agents now run long tasks in turns, one LLM reply after another, and every turn adds frontier-model tokens to the cost of a task. The frontier model alone solves the most tasks at the highest cost, and a small model alone is cheap but solves fewer of them. Our insight is that the two models should scale in opposite directions within each turn, the frontier model down and the small model up. We present TokenArb, a training-free serving system that raises the intelligence per dollar by offloading part of the frontier model's decode to small-model deployments with asymmetric test-time scaling. The frontier model opens each turn and keeps writing while it is uncertain. Then, the small model generates the remainder in several parallel attempts, and the first valid one is committed without a judge. TokenArb runs as a deployment overlay on any pair of frontier and small models that a provider already serves. Across two open-weight frontier models, two small models and two agentic benchmarks, TokenArb is 34-65% cheaper per task than the frontier model alone and solves 85.1-99.5% as many tasks, which corresponds to 1.4-2.9x as many solved tasks per dollar.",
-      "published": "2026-12-30T15:02:41Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48596v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48596v1",
+      "abstract": "A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one. We study policies that defer verdicts nearest a score threshold and trust both tails. Moving the threshold changes which verdicts are wrong and when errors enter the risk-coverage curve. At a smooth Bayes crossing, the direct penalty in area under this curve (AURC) is cubic in the displacement. Under stronger regularity, reordering has a linear effect whenever the two tails differ in weighted Bayes error. Reordering accounts for 79.5%--98.3% of the observed AURC reduction from fitting outcome verifiers on two model families. The initial comparison with process verifiers found no AURC gap large enough to declare a winner. Training on 1,024 PRM800K traces raises minimum-step AUROC by +0.1402 on Gemma and +0.0118 on Qwen. Even then, fitting the cut reduces selective risk in both families. Reordering accounts for most of the estimated gain, although only Qwen's interval excludes an equal split. Adding log length lowers accuracy on both.",
+      "published": "2026-12-31T17:38:21Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50972v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50972v1",
       "categories": [
+        "cs.LG",
         "cs.AI",
+        "cs.CL"
+      ]
+    },
+    {
+      "title": "Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving",
+      "authors": [
+        "Johnson Umeike",
+        "Lindsey Song",
+        "Shubh Sharma",
+        "Bahar Asgari"
+      ],
+      "abstract": "Attention-FFN disaggregation (AFD) serves mixture-of-experts (MoE) models by partitioning attention and feed-forward network (FFN) execution onto separate GPU pools. In every MoE layer, activations traverse the network to the FFN pool, and expert outputs return. Most prior activation-compression schemes either compress only the forward path or enforce a single static precision. Both approaches forfeit latency savings for two reasons: first, the forward and return directions exhibit asymmetric tolerance to quantization error; second, boundary payload sizes fluctuate by up to 32$\\times$ between decode-only steps and mixed steps. We present Tangra, an AFD serving system that dynamically selects boundary precision per direction and per serving step. Tangra comprises Riptide, a bidirectional boundary codec, and an online, step-bucketed rate controller. Riptide independently configures forward and return precisions, fuses attention-side encoding and decoding into existing residual-addition and RMSNorm kernels, and applies a Hadamard rotation whose inverse is folded into the FFN input weights once at load time, enabling per-step precision switching with no measurable overhead. During serving, the rate controller profiles latency per step bucket and selects precision pairs that minimize latency within a user-specified quality budget. Fixed-precision Riptide reduces median time per output token (TPOT) by up to 2.2$\\times$ and increases output-token throughput by up to 2.03$\\times$ relative to BF16, with no statistically significant degradation in end-to-end accuracy in most settings. Compared to DeepEP's forward-only FP8 codec, Riptide reduces median TPOT by up to 1.42$\\times$ at 8 bits and 1.76$\\times$ at 6 bits. On a production conversation trace with DS-MoE-16B, the rate controller stays within 4% of the latency of fixed 6-bit transfers while reducing calibrated quality cost by 7.8$\\times$.",
+      "published": "2026-12-31T17:30:56Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50965v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50965v1",
+      "categories": [
         "cs.DC",
+        "cs.AI",
         "cs.LG"
       ]
     },
     {
-      "title": "Can an Optimizer Correct Its Own Mistakes? Why Better Predictions Do Not Always Lead to Better Training",
+      "title": "Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity",
       "authors": [
-        "Anis Radianis"
+        "Haitian Zhong",
+        "Ziyang Xu"
       ],
-      "abstract": "During language model fine-tuning, an optimizer can use past prediction errors to refine its forecast of how much a training step will change loss. Does a more accurate forecast help it choose a better learning rate for the next step? Comparing entire training runs leaves this question open because one decision can change many later actions. We investigate this question in 135 matched pairs of 200-step runs with three language models on AG News. One run in each pair uses the original forecast and the other uses the corrected forecast. We test both forecasts at the same recorded states to identify the smallest set of corrections needed to reproduce the corrected run. Our proof assumes deterministic training, matched inputs and forecasts that affect training only through actions. Actions differed in 59 pairs. A single correction sufficed in 35 of them, even though 21 of those pairs differed at several steps. In this exploratory subset, a more accurate forecast led to higher primary validation loss in 3 of 17 cases. A less accurate forecast led to lower loss in 10 of 18. Eight pairs in each group improved on both validation sets. We also derived the minimum number of forecast choices that must differ to reproduce both runs. On the two larger models, one different choice sufficed in 33 of 42 pairs with different actions. Our central contribution is an exact test for when two completed runs reveal the effect of a single forecast choice on final loss. A forecast can correctly anticipate the effect of the current update and still lead the optimizer to choose a worse learning rate for the next one. Evaluating a correction therefore requires tracing which decision it changed and how that decision affected training.",
-      "published": "2026-12-30T14:43:34Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48558v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48558v1",
-      "categories": [
-        "cs.AI",
-        "cs.LG",
-        "eess.SY"
-      ]
-    },
-    {
-      "title": "What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions",
-      "authors": [
-        "Yoav Gur-Arieh",
-        "Ana Marasović",
-        "Aaron Mueller",
-        "Mor Geva"
-      ],
-      "abstract": "Chains of thought (CoTs) are widely used to monitor language models for undesirable behavior, yet they can omit critical behaviors the model executes latently. So far, such omissions have only been shown in settings detached from realistic deployment, with contrived rewards, simplistic tasks, or explicit instructions to hide misbehavior. We show that in settings free from these limitations, models learn to perform complex misbehaviors that they rarely verbalize (9%) and monitors rarely catch (at most 21.7% on average). Next, we study why models omit misbehaviors, even without any pressure to do so. Across 684 RL training runs, we find that whether models verbalize learned behaviors is governed by their verbalization prior, namely their likelihood of verbalizing those behaviors before training. Behaviors that are a priori undesirable or unfamiliar, such as discrimination or reward hacking, are therefore the least likely to be verbalized once learned. We further show, theoretically and empirically, that KL regularization enforces this effect. Finally, we demonstrate that safety alignment can lower the verbalization prior of the very behaviors it targets, making them 83% less likely to be verbalized if they later emerge, incurring a monitorability tax.",
-      "published": "2026-12-30T14:26:05Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48528v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48528v1",
+      "abstract": "How far can early measurements predict reasoning accuracy? We evaluate 48,000 native thinking outputs from two Qwen checkpoints on MATH and GSM8K, with 500 questions per task and 3 seeds. With four short anchors in this setting, sigmoids outperform flat tails on MATH and logit gives the lowest mean error on GSM8K. We fit curves on short prefixes and test them on longer prefixes of the same questions. We rescore the same traces at each token cap. Without intervention, doubling the cap from 4096 to 8192 raises strict accuracy by 22.3 to 29.8 percentage points. At 4096, closing unfinished blocks and prompting for an answer adds 33.5 to 65.0 points over unassisted readout. On MBPP, changing how a sandbox treats self-tests reverses the sign of a budget gain on identical programs.",
+      "published": "2026-12-31T17:11:41Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50924v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50924v1",
       "categories": [
         "cs.CL",
         "cs.AI",
@@ -351,35 +304,89 @@
       ]
     },
     {
-      "title": "Robust Judges for Detecting Hallucinations and Biases in Multi-modal Educational Exams",
+      "title": "More Than Meets the Eye: Measuring Logical Reasoning Beyond a Single Accuracy",
       "authors": [
-        "Miriam Coccia",
-        "Renzo Degiovanni",
-        "Jordi Cabot"
+        "Xingyi Li",
+        "MarkX Qian",
+        "Yiran Wang",
+        "Junfeng Yan",
+        "Biao Wu",
+        "Yiheng Li",
+        "Jin Jiang",
+        "Wenhao Wang"
       ],
-      "abstract": "Assessment providers increasingly use multi-modal large language models (VLMs) both to generate image-based test items and to evaluate them before human review (MLLM-as-a-Judge). This poses risks: a judge that misses defects may expose students to invalid items or stereotype threat, whereas one that over-flags wastes reviewers' time. Testing such judges is difficult because no ground-truth oracle exists for their verdicts, particularly for culturally dependent traits where geometric transformations cannot inject meaningful defects. We define six quality properties for image-based multiple-choice questions, grounded in educational theory and validated with an industry partner. We test two production VLMs on 1,940 ScienceQA items using five metamorphic operators (three severity-graded parametric and two image-substitution), an unmodified control, and counterfactual stereotype-tagged portraits for Fair Representation, totaling 68,868 judgments. On unmodified items, false positive rates are below 1.5% for technical and presentation properties, 0% for Fair Representation, 4.2-9.9% for Visual Clarity and Text-Image Coherence, and 14.6-23.1% for Functional Relevance. Recall on injected defects ranges from 0.51 (rotation) to 0.90 (blur), with F1 between 0.68 and 0.94. Recall increases monotonically with severity for clutter and saturates at moderate severity for blur, but drops from 78-95% at 15-degree rotation to 26-37% at 90 degrees, driven by canvas-border artefacts at oblique angles. Evaluating all six properties in one prompt gives comparable recall to single-property prompting (0.741 vs. 0.757; p=0.006) while reducing costs 2.3-fold. Finally, the judges detect stereotype-tagged substitutes with precision 1.00 but recall only 0.23 (F1 0.37-0.38), and 94% of true positives occur on one concept pairing (weapons), showing that explicit object detection can confound fairness testing.",
-      "published": "2026-12-30T13:40:11Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48457v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48457v1",
+      "abstract": "An increasing number of large language models (LLMs) have achieved high accuracy on existing logical reasoning benchmarks, demonstrating impressive performance. However, producing the correct answer does not necessarily imply that a model can reliably identify and respond to the logical relations underlying a problem. Recent studies have highlighted the limitations of using overall accuracy as the primary measure of logical reasoning ability and have turned to examining models' reasoning behavior. In this work, we introduce ReliLogic, a behavioral reliability evaluation framework based on propositional-logic entailment questions. The framework consists of a Representation Set containing four logically equivalent forms and an Intervention Set constructed through logic-preserving and logic-altering interventions. Beyond final accuracy, ReliLogic evaluates cross-representation reliability, selective logical responsiveness, and instance-level prediction stability, providing a more comprehensive characterization of logical reasoning ability from the perspective of model behavior. We conduct a series of evaluations across 74 language-model configurations and uncover multiple failure modes that are not reflected by accuracy alone.",
+      "published": "2026-12-31T17:05:00Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50908v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50908v1",
       "categories": [
         "cs.AI"
       ]
     },
     {
-      "title": "Adaptive Random Forests from Online Learning and Testing by Betting",
+      "title": "CAPRE: Counterfactual-Augmented Path-Based Reasoning for Extrapolative Link Prediction on Temporal Knowledge Graphs",
       "authors": [
-        "Salim I. Amoukou",
-        "Saumitra Mishra",
-        "Manuela Veloso"
+        "Dang Huynh",
+        "Minh Khau",
+        "Thanh Le",
+        "Bac Le"
       ],
-      "abstract": "Online tree ensembles, notably Adaptive Random Forests (ARF), are standard for learning from non-stationary streams, yet key design choices remain largely heuristic. We revisit ARF from an online learning perspective and show that its design reduces to two questions: how to aggregate an evolving pool of trees, and how to renew that pool. For aggregation, we weight trees with an algorithm that has a dynamic regret guarantee, bounding the ensemble's loss relative to the best time-varying mixture of tree losses in hindsight. For pool updates, we replace detector-driven resets with a multiscale schedule: trees receive different base lifetimes, and challengers are introduced ahead of each tree's renewal deadline. Challengers train alongside incumbents, and anytime-valid tests on their paired losses determine promotion. We show that false promotions are controlled across all comparisons, that, with high probability, a challenger with a persistent advantage is promoted within a bounded delay if tested long enough, and that, under explicit coverage and quality conditions, the ensemble's loss stays close to that of an oracle that restarts learning at every change point. On 33 real-world streams, our Online Random Forest (ORF) reduces aggregate loss relative to native ARF by 32.8% in classification and 26.3% in regression. The same reweighting lowers streaming gradient boosting's aggregate loss, extending the approach beyond bagging.",
-      "published": "2026-12-30T13:16:26Z",
-      "abstract_url": "http://arxiv.org/abs/2612.48424v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.48424v1",
+      "abstract": "Temporal knowledge graphs have tremendous potential for applications, yet the approaches taken to perform link prediction on them continue to suffer from either degrading performance at distant timesteps for history-based interaction forecasting methods or ineffectiveness against over-squashed neighbors for reinforcement learning-based path reasoning algorithms, let alone the temporal embeddings, which are incapable of extrapolation beyond training timestamps. As an effort to tackle the extrapolative link prediction with generalization capability and efficient neighborhood handling, we present CAPRE, or Counterfactual-Augmented Path-based Reasoning for Extrapolation, a methodological framework built upon path-based reasoning to ensure extrapolative prediction while also sampling negative counterfactuals to help the scoring network distinguish paths of true positives against highly similar negatives. The proposed method also demonstrates generalizability with increasing performance at future timestamps, beyond the training's temporal cutoff, in stark contrast with most of the advanced extrapolation models. Extensive benchmarks on GDELT and ICEWS reveal CAPRE surpasses state-of-the-art methods by over 10% in MRR and Hits@1 and 8% in Hits@3. Temporal evaluations further confirm high extrapolation capability, aligning with design goals and enabling future improvements.",
+      "published": "2026-12-31T16:55:19Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50890v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50890v1",
       "categories": [
-        "stat.ML",
         "cs.AI",
         "cs.LG"
+      ]
+    },
+    {
+      "title": "Splice: Vision-Language Models Share Perception, Not Reasoning",
+      "authors": [
+        "Qiang Zhou",
+        "Heng Zhang",
+        "Jingtong Hu"
+      ],
+      "abstract": "Independently trained vision-language models (VLMs) come to represent the world alike, but similarity does not say whether one model can continue a computation that another has begun. We test this on video question answering with closed-form linear maps alone: a source VLM watches the video, and a frozen target from another family answers without seeing a pixel. A target accepts the source's hidden state anywhere in the first third of its depth, but the third that follows, where it relates the frames to one another, it has to compute for itself. Splice therefore stops the source after a third of its layers, maps one hidden state into the target, and lets the target run the rest. With Splice and sources from four families, an 8B target keeps 79-97% of the gain it gets from watching the video itself on VSI-Bench and RoboMME; prior closed-form transfer of its key-value cache, layer by layer, keeps 34-72%. One 2B source serves four targets from three families, up to 32B, and three answer as well as when they watch the video themselves. The target sets where the models meet and the source sets how much is kept; neither similarity nor predictability marks the boundary. With the source's state, the target even answers questions that the source itself gets wrong. VLMs thus share what they perceive, up to a linear map, but not the computation that follows: a small model can watch once, and larger models from other families can think.",
+      "published": "2026-12-31T16:44:38Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50862v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50862v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG",
+        "cs.RO"
+      ]
+    },
+    {
+      "title": "Robustness from Execution Structure in Learning-Augmented Non-Clairvoyant Scheduling",
+      "authors": [
+        "Meiqi Tu",
+        "Anbang Liu",
+        "Max Z. J. Shen"
+      ],
+      "abstract": "Learning-augmented non-clairvoyant scheduling uses machine-learned predictions to reduce completion times, yet prior work analyzes consistency and robustness one algorithm at a time. We shift the analysis to \\emph{execution structure}, characterizing the performance guarantees implied directly by observable constraints on service allocation, independently of how predictions are trained or updated. For single-machine total weighted completion time, we introduce the \\emph{service envelope}, which bounds each job's weight-normalized service within a factor $β\\ge 1$ of the least-served unfinished job. On every weighted instance, we determine the exact minimum and supremum cost over all non-idling executions respecting this envelope, proving a sharp uniform worst-case ratio of $2\\sqrtβ$. Holding $β$ fixed, we compare nested floor-boost classes that allow repeated versus single exclusive priority grants per job. Repeated boosts retain the $2\\sqrtβ$ ratio, whereas one boost preserves the minimum cost on every instance while strictly lowering the worst-case ratio for all $β>1$. We characterize this improvement exactly, tightening the single-signal algorithm's robustness bound from $1+β$ to an exact ratio asymptotic to $2\\sqrtβ$, and show that both class bounds are saturated by causal rules. Experiments on Alibaba PAI and Google Borg traces confirm that the envelope shields against misaligned ML forecasts while separating worst-case structural guarantees from average-case cost.",
+      "published": "2026-12-31T15:59:46Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50772v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50772v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves",
+      "authors": [
+        "Jinchen Guan",
+        "Kangcheng Deng"
+      ],
+      "abstract": "Repeated sampling can substantially improve the performance of large language models on reasoning and coding tasks. Measuring these gains through the pass@k curve can require millions of generations. Extrapolating from a fitted distribution risks bias. Stopping at the first success preserves unbiasedness but exhausts the budget for every unsolved problem. Can we stop some of these runs early without biasing any point on the curve? We introduce SeqPass, which can continue beyond the first success or stop before observing one. Our Endpoint Coverage theorem gives a sufficient condition for unbiased estimation even when some first-success times are unobservable. The guarantee holds for every problem and every k up to a prescribed horizon, regardless of the prior used to allocate attempts. We quantify how sampling after success reduces variance and derive a sharp variance lower bound for nonnegative unbiased estimates when successes are rare. We replay 25.3 million attempts from 58 public pools. Our uniform-prior policy (U4) rarely stops early on failures alone. At matched expected attempt budgets, it reduces curve RMSE by a median of 64.6% over a capped dynamic beta-binomial baseline.",
+      "published": "2026-12-31T15:32:53Z",
+      "abstract_url": "http://arxiv.org/abs/2612.50708v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.50708v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
       ]
     }
   ]
