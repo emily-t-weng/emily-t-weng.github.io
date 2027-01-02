@@ -1,5 +1,5 @@
 const PAPERS_DATA = {
-  "last_updated": "2027-01-01 06:21:57 UTC",
+  "last_updated": "2027-01-02 05:46:01 UTC",
   "query": "cat:cs.AI AND (all:\"large language model\" OR all:\"machine learning\")",
   "papers": [
     {
